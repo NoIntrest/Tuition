@@ -1,9 +1,30 @@
 from functools import lru_cache
 from json import JSONDecodeError, loads
 from typing import Annotated, Any
+from urllib.parse import urlsplit
 
-from pydantic import AnyHttpUrl, Field, PostgresDsn, field_validator
+from pydantic import AnyHttpUrl, Field, PostgresDsn, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+
+def _normalize_origin(value: str) -> str:
+    return value.strip().rstrip("/")
+
+
+def _origin_variants(origin: str) -> list[str]:
+    normalized = _normalize_origin(origin)
+    parsed = urlsplit(normalized)
+    if not parsed.scheme or not parsed.netloc:
+        return [normalized]
+
+    hostname = parsed.hostname or ""
+    if hostname in {"localhost", "127.0.0.1"}:
+        return [normalized]
+
+    variant_hostname = hostname[4:] if hostname.startswith("www.") else f"www.{hostname}"
+    port = f":{parsed.port}" if parsed.port else ""
+    variant = f"{parsed.scheme}://{variant_hostname}{port}"
+    return list(dict.fromkeys([normalized, variant]))
 
 
 class Settings(BaseSettings):
@@ -60,7 +81,14 @@ class Settings(BaseSettings):
     @classmethod
     def parse_cors_origins(cls, value: Any) -> list[str]:
         if isinstance(value, str):
-            return [origin.strip() for origin in value.split(",") if origin.strip()]
+            return [_normalize_origin(origin) for origin in value.split(",") if origin.strip()]
+        return value
+
+    @field_validator("frontend_url", mode="before")
+    @classmethod
+    def parse_frontend_url(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            return _normalize_origin(value)
         return value
 
     @field_validator("debug", mode="before")
@@ -69,6 +97,12 @@ class Settings(BaseSettings):
         if isinstance(value, str) and value.lower() in {"release", "prod", "production"}:
             return False
         return value
+
+    @model_validator(mode="after")
+    def merge_frontend_origin(self) -> "Settings":
+        merged_origins = list(dict.fromkeys(self.cors_origins + _origin_variants(self.frontend_url)))
+        self.cors_origins = merged_origins
+        return self
 
     @property
     def course_prices(self) -> dict[str, int]:

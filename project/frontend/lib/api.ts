@@ -43,7 +43,7 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
     });
   } catch {
     throw new Error(
-      `Cannot reach the backend at ${API_BASE_URL}. Start the API server and try again.`,
+      `Cannot reach the backend at ${API_BASE_URL}. If the API is running, check CORS and NEXT_PUBLIC_API_URL, then try again.`,
     );
   }
   const data = await response.json().catch(() => ({}));
