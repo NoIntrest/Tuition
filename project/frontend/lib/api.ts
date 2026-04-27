@@ -1,5 +1,7 @@
+const configuredApiBaseUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
+  configuredApiBaseUrl?.replace(/\/+$/, "") || "http://localhost:8000";
 
 export type StudentPayload = {
   name: string;
