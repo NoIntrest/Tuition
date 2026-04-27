@@ -1,6 +1,6 @@
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
@@ -12,11 +12,10 @@ from app.schemas.payment import (
     VerifyPaymentResponse,
 )
 from app.services.db_service import DatabaseService
-from app.services.email_service import EmailService
 from app.services.invoice_service import InvoiceService
+from app.services.notification_service import NotificationService
 from app.services.payment_service import PaymentService
 from app.services.supabase_service import SupabaseStorageService
-from app.services.whatsapp_service import WhatsAppService
 
 router = APIRouter(tags=["payments"])
 logger = logging.getLogger(__name__)
@@ -60,6 +59,7 @@ def create_order(
 @router.post("/verify-payment", response_model=VerifyPaymentResponse)
 def verify_payment(
     payload: VerifyPaymentRequest,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> VerifyPaymentResponse:
@@ -105,27 +105,15 @@ def verify_payment(
         logger.exception("Invoice upload failed for payment_id=%s", payment.id)
         raise HTTPException(status_code=502, detail="Invoice upload failed") from exc
 
-    try:
-        EmailService(settings).send_email(
-            to_email=student.email,
-            subject="Python Bootcamp payment confirmed",
-            body=(
-                f"Hi {student.name},\n\n"
-                "Your Python Bootcamp payment is confirmed. Your invoice is attached.\n\n"
-                f"Invoice URL: {invoice_url}\n"
-            ),
-            attachment_path=invoice_path,
-        )
-    except Exception:
-        logger.exception("Payment success email failed for student_id=%s", student.id)
-
-    try:
-        WhatsAppService(settings).send_message(
-            student.phone,
-            f"Hi {student.name}, your payment is confirmed. Invoice: {invoice_url}",
-        )
-    except Exception:
-        logger.exception("Payment success WhatsApp failed for student_id=%s", student.id)
+    background_tasks.add_task(
+        NotificationService(settings).send_payment_notifications,
+        student_id=str(student.id),
+        name=student.name,
+        email=student.email,
+        phone=student.phone,
+        invoice_url=invoice_url,
+        attachment_path=invoice_path,
+    )
 
     return VerifyPaymentResponse(
         payment_status=payment.status,

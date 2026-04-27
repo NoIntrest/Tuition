@@ -26,12 +26,17 @@ SMTP_HOST=smtp-relay.brevo.com
 SMTP_PORT=587
 SMTP_LOGIN=YOUR_BREVO_SMTP_LOGIN
 SMTP_PASSWORD=YOUR_BREVO_SMTP_KEY
+BREVO_API_KEY=YOUR_BREVO_API_KEY_OPTIONAL
 SMTP_FROM_EMAIL=harshakkumarbm@gmail.com
 SMTP_FROM_NAME=Python Bootcamp
 ```
 
 Use an SMTP key for `SMTP_PASSWORD`. Do not use your Brevo account password and do
 not use a Brevo API key for SMTP login.
+
+If `BREVO_API_KEY` is set, the backend can send through Brevo's HTTPS API instead
+of SMTP. This is often more reliable on hosted platforms where SMTP ports may be
+slow, blocked, or rate-limited.
 
 ## 2. Create Or Prepare Your Brevo Account
 
@@ -82,6 +87,7 @@ SMTP_HOST=smtp-relay.brevo.com
 SMTP_PORT=587
 SMTP_LOGIN=your-brevo-smtp-login
 SMTP_PASSWORD=your-brevo-smtp-key
+BREVO_API_KEY=your-brevo-api-key-optional
 SMTP_FROM_EMAIL=admissions@yourdomain.com
 SMTP_FROM_NAME=Python Bootcamp
 ```

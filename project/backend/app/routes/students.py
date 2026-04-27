@@ -1,6 +1,4 @@
-import logging
-
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
@@ -9,16 +7,15 @@ from app.models import AdminUser
 from app.routes.dependencies import get_current_admin
 from app.schemas.student import StudentCreate, StudentResponse
 from app.services.db_service import DatabaseService
-from app.services.email_service import EmailService
-from app.services.whatsapp_service import WhatsAppService
+from app.services.notification_service import NotificationService
 
 router = APIRouter(tags=["students"])
-logger = logging.getLogger(__name__)
 
 
 @router.post("/register", response_model=StudentResponse, status_code=status.HTTP_201_CREATED)
 def register_student(
     payload: StudentCreate,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> StudentResponse:
@@ -27,27 +24,13 @@ def register_student(
 
     student = DatabaseService(db).create_student(payload)
 
-    try:
-        EmailService(settings).send_email(
-            to_email=student.email,
-            subject="Python Bootcamp registration received",
-            body=(
-                f"Hi {student.name},\n\n"
-                "Your Python Bootcamp registration has been received. "
-                "Please complete payment to confirm your seat.\n\n"
-                "Thank you."
-            ),
-        )
-    except Exception:
-        logger.exception("Registration email failed for student_id=%s", student.id)
-
-    try:
-        WhatsAppService(settings).send_message(
-            student.phone,
-            f"Hi {student.name}, your registration has been received. Complete payment to confirm your seat.",
-        )
-    except Exception:
-        logger.exception("Registration WhatsApp failed for student_id=%s", student.id)
+    background_tasks.add_task(
+        NotificationService(settings).send_registration_notifications,
+        student_id=str(student.id),
+        name=student.name,
+        email=student.email,
+        phone=student.phone,
+    )
 
     return StudentResponse.model_validate(student)
 

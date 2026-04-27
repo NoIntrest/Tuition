@@ -23,10 +23,13 @@ class Settings(BaseSettings):
 
     smtp_host: str = "smtp-relay.brevo.com"
     smtp_port: int = 587
-    smtp_login: str = Field(alias="SMTP_LOGIN")
-    smtp_password: str = Field(alias="SMTP_PASSWORD")
+    smtp_login: str | None = Field(default=None, alias="SMTP_LOGIN")
+    smtp_password: str | None = Field(default=None, alias="SMTP_PASSWORD")
     smtp_from_email: str = "admissions@example.com"
     smtp_from_name: str = "Python Bootcamp"
+    smtp_timeout_seconds: int = 10
+    brevo_api_key: str | None = Field(default=None, alias="BREVO_API_KEY")
+    brevo_api_base_url: str = "https://api.brevo.com/v3"
 
     twilio_sid: str = Field(alias="TWILIO_SID")
     twilio_auth_token: str = Field(alias="TWILIO_AUTH_TOKEN")

@@ -50,6 +50,7 @@ RAZORPAY_KEY_ID=
 RAZORPAY_KEY_SECRET=
 SMTP_LOGIN=
 SMTP_PASSWORD=
+BREVO_API_KEY=
 TWILIO_SID=
 TWILIO_AUTH_TOKEN=
 ```
@@ -92,9 +93,10 @@ SMTP_HOST=smtp-relay.brevo.com
 SMTP_PORT=587
 SMTP_LOGIN=your_login
 SMTP_PASSWORD=your_smtp_key
+BREVO_API_KEY=your_brevo_api_key_optional
 ```
 
-Gmail SMTP can be used as a fallback by changing `SMTP_HOST`, `SMTP_PORT`, `SMTP_LOGIN`, and `SMTP_PASSWORD`.
+For production, `BREVO_API_KEY` is the most reliable option on platforms that may block or throttle SMTP. If `BREVO_API_KEY` is set, the backend sends email through Brevo's HTTPS API instead of SMTP.
 
 ## Twilio WhatsApp Sandbox Setup
 
