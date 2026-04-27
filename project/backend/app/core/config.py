@@ -32,7 +32,9 @@ class Settings(BaseSettings):
     brevo_api_base_url: str = "https://api.brevo.com/v3"
 
     twilio_sid: str = Field(alias="TWILIO_SID")
-    twilio_auth_token: str = Field(alias="TWILIO_AUTH_TOKEN")
+    twilio_auth_token: str | None = Field(default=None, alias="TWILIO_AUTH_TOKEN")
+    twilio_api_key: str | None = Field(default=None, alias="TWILIO_API_KEY")
+    twilio_api_secret: str | None = Field(default=None, alias="TWILIO_API_SECRET")
     twilio_whatsapp_from: str = "whatsapp:+14155238886"
 
     admin_email: str = "admin@example.com"

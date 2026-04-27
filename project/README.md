@@ -53,6 +53,8 @@ SMTP_PASSWORD=
 BREVO_API_KEY=
 TWILIO_SID=
 TWILIO_AUTH_TOKEN=
+TWILIO_API_KEY=
+TWILIO_API_SECRET=
 ```
 
 Also set the production values for `JWT_SECRET_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SMTP_FROM_EMAIL`, `CORS_ORIGINS`, and `FRONTEND_URL`.
@@ -103,7 +105,7 @@ For production, `BREVO_API_KEY` is the most reliable option on platforms that ma
 1. Create a Twilio account.
 2. Open Messaging > Try it out > Send a WhatsApp message.
 3. Join the sandbox from your phone.
-4. Set `TWILIO_SID`, `TWILIO_AUTH_TOKEN`, and keep `TWILIO_WHATSAPP_FROM=whatsapp:+14155238886` unless Twilio gives you a different sandbox number.
+4. Set either `TWILIO_SID` plus `TWILIO_AUTH_TOKEN`, or `TWILIO_SID` plus `TWILIO_API_KEY` and `TWILIO_API_SECRET`. Keep `TWILIO_WHATSAPP_FROM=whatsapp:+14155238886` unless Twilio gives you a different sandbox number.
 5. Student phone numbers must include country code, for example `+919876543210`.
 
 ## Run Locally
