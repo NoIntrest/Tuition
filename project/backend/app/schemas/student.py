@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 from uuid import UUID
 
@@ -15,11 +16,12 @@ class StudentCreate(BaseModel):
     @field_validator("phone")
     @classmethod
     def validate_phone(cls, value: str) -> str:
-        cleaned = value.strip().replace(" ", "")
-        allowed = set("+0123456789-()")
-        if any(char not in allowed for char in cleaned):
-            raise ValueError("Phone number may contain only digits, +, -, and parentheses")
-        return cleaned
+        normalized = re.sub(r"[\s\-()]", "", value.strip())
+        if not normalized.startswith("+") or not normalized[1:].isdigit():
+            raise ValueError("Phone number must be in international format, for example +919876543210")
+        if not 8 <= len(normalized[1:]) <= 15:
+            raise ValueError("Phone number must contain 8 to 15 digits including country code")
+        return normalized
 
 
 class StudentResponse(BaseModel):

@@ -1,6 +1,6 @@
 # Python Bootcamp Registration Platform
 
-Production-ready full-stack registration platform using FastAPI, Supabase PostgreSQL and Storage, SQLAlchemy, Next.js, Razorpay, Brevo SMTP, Twilio WhatsApp Sandbox, and ReportLab invoices.
+Production-ready full-stack registration platform using FastAPI, Supabase PostgreSQL and Storage, SQLAlchemy, Next.js, Razorpay, Brevo SMTP, Twilio WhatsApp, and ReportLab invoices.
 
 ## Features
 
@@ -10,7 +10,7 @@ Production-ready full-stack registration platform using FastAPI, Supabase Postgr
 - ReportLab PDF invoice generation
 - Local invoice storage plus Supabase Storage upload
 - Email automation for registration and payment success
-- WhatsApp notifications through Twilio Sandbox
+- WhatsApp notifications through Twilio Sandbox or a production WhatsApp sender
 - JWT admin login with bcrypt password hashing
 - Dockerized backend and frontend
 
@@ -55,6 +55,9 @@ TWILIO_SID=
 TWILIO_AUTH_TOKEN=
 TWILIO_API_KEY=
 TWILIO_API_SECRET=
+TWILIO_MESSAGING_SERVICE_SID=
+TWILIO_WHATSAPP_REGISTRATION_CONTENT_SID=
+TWILIO_WHATSAPP_PAYMENT_CONTENT_SID=
 ```
 
 Also set the production values for `JWT_SECRET_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SMTP_FROM_EMAIL`, `CORS_ORIGINS`, and `FRONTEND_URL`.
@@ -107,6 +110,21 @@ For production, `BREVO_API_KEY` is the most reliable option on platforms that ma
 3. Join the sandbox from your phone.
 4. Set either `TWILIO_SID` plus `TWILIO_AUTH_TOKEN`, or `TWILIO_SID` plus `TWILIO_API_KEY` and `TWILIO_API_SECRET`. Keep `TWILIO_WHATSAPP_FROM=whatsapp:+14155238886` unless Twilio gives you a different sandbox number.
 5. Student phone numbers must include country code, for example `+919876543210`.
+6. The Twilio sandbox only delivers to WhatsApp numbers that have joined the sandbox first. If your number works but other numbers do not, those users must join the sandbox or you must use a production-approved WhatsApp sender.
+
+## Twilio WhatsApp Production Setup
+
+1. In Twilio Console, register a real WhatsApp sender under Messaging > Senders > WhatsApp senders and wait until it is live.
+2. Add that sender to a Twilio Messaging Service and copy the `MG...` SID into `TWILIO_MESSAGING_SERVICE_SID`.
+3. In Twilio Content Template Builder, create and submit approved WhatsApp templates for:
+   - registration confirmation with one variable: `Hi {{1}}, your registration has been received. Complete payment to confirm your seat.`
+   - payment confirmation with two variables: `Hi {{1}}, your payment is confirmed. Invoice: {{2}}`
+4. Copy the approved template SIDs into:
+   - `TWILIO_WHATSAPP_REGISTRATION_CONTENT_SID`
+   - `TWILIO_WHATSAPP_PAYMENT_CONTENT_SID`
+5. Update `TWILIO_WHATSAPP_FROM` from the sandbox number to your approved WhatsApp sender, for example `whatsapp:+15551234567`.
+6. Keep student phone numbers in E.164 format, for example `+919876543210`.
+7. If you leave the content SID values empty, the backend will still try free-form messages, but production delivery can fail outside WhatsApp's 24-hour customer service window.
 
 ## Run Locally
 

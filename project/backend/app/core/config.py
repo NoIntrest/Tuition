@@ -57,6 +57,15 @@ class Settings(BaseSettings):
     twilio_api_key: str | None = Field(default=None, alias="TWILIO_API_KEY")
     twilio_api_secret: str | None = Field(default=None, alias="TWILIO_API_SECRET")
     twilio_whatsapp_from: str = "whatsapp:+14155238886"
+    twilio_messaging_service_sid: str | None = Field(default=None, alias="TWILIO_MESSAGING_SERVICE_SID")
+    twilio_whatsapp_registration_content_sid: str | None = Field(
+        default=None,
+        alias="TWILIO_WHATSAPP_REGISTRATION_CONTENT_SID",
+    )
+    twilio_whatsapp_payment_content_sid: str | None = Field(
+        default=None,
+        alias="TWILIO_WHATSAPP_PAYMENT_CONTENT_SID",
+    )
 
     admin_email: str = "admin@example.com"
     admin_password: str = Field(alias="ADMIN_PASSWORD")

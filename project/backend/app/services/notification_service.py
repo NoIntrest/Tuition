@@ -39,15 +39,24 @@ class NotificationService:
             )
 
         try:
-            WhatsAppService(self.settings).send_message(
-                phone,
-                f"Hi {name}, your registration has been received. Complete payment to confirm your seat.",
-            )
+            whatsapp = WhatsAppService(self.settings)
+            if self.settings.twilio_whatsapp_registration_content_sid:
+                whatsapp.send_template(
+                    phone=phone,
+                    content_sid=self.settings.twilio_whatsapp_registration_content_sid,
+                    content_variables={1: name},
+                )
+            else:
+                whatsapp.send_message(
+                    phone,
+                    f"Hi {name}, your registration has been received. Complete payment to confirm your seat.",
+                )
         except Exception as exc:
             logger.exception(
-                "Registration WhatsApp failed for student_id=%s from=%s: %s",
+                "Registration WhatsApp failed for student_id=%s from=%s to=%s: %s",
                 student_id,
                 self.settings.twilio_whatsapp_from,
+                phone,
                 exc,
             )
 
@@ -80,14 +89,23 @@ class NotificationService:
             )
 
         try:
-            WhatsAppService(self.settings).send_message(
-                phone,
-                f"Hi {name}, your payment is confirmed. Invoice: {invoice_url}",
-            )
+            whatsapp = WhatsAppService(self.settings)
+            if self.settings.twilio_whatsapp_payment_content_sid:
+                whatsapp.send_template(
+                    phone=phone,
+                    content_sid=self.settings.twilio_whatsapp_payment_content_sid,
+                    content_variables={1: name, 2: invoice_url},
+                )
+            else:
+                whatsapp.send_message(
+                    phone,
+                    f"Hi {name}, your payment is confirmed. Invoice: {invoice_url}",
+                )
         except Exception as exc:
             logger.exception(
-                "Payment success WhatsApp failed for student_id=%s from=%s: %s",
+                "Payment success WhatsApp failed for student_id=%s from=%s to=%s: %s",
                 student_id,
                 self.settings.twilio_whatsapp_from,
+                phone,
                 exc,
             )
