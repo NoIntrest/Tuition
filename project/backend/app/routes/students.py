@@ -29,7 +29,6 @@ def register_student(
         student_id=str(student.id),
         name=student.name,
         email=student.email,
-        phone=student.phone,
     )
 
     return StudentResponse.model_validate(student)

@@ -3,7 +3,6 @@ from pathlib import Path
 
 from app.core.config import Settings
 from app.services.email_service import EmailService
-from app.services.whatsapp_service import WhatsAppService
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +17,6 @@ class NotificationService:
         student_id: str,
         name: str,
         email: str,
-        phone: str,
     ) -> None:
         try:
             EmailService(self.settings).send_email(
@@ -27,7 +25,8 @@ class NotificationService:
                 body=(
                     f"Hi {name},\n\n"
                     "Your Python Bootcamp registration has been received. "
-                    "Please complete payment to confirm your seat.\n\n"
+                    "Please complete payment to confirm your seat. "
+                    "After payment, your invoice will be sent to this email address.\n\n"
                     "Thank you."
                 ),
             )
@@ -38,35 +37,12 @@ class NotificationService:
                 exc,
             )
 
-        try:
-            whatsapp = WhatsAppService(self.settings)
-            if self.settings.twilio_whatsapp_registration_content_sid:
-                whatsapp.send_template(
-                    phone=phone,
-                    content_sid=self.settings.twilio_whatsapp_registration_content_sid,
-                    content_variables={1: name},
-                )
-            else:
-                whatsapp.send_message(
-                    phone,
-                    f"Hi {name}, your registration has been received. Complete payment to confirm your seat.",
-                )
-        except Exception as exc:
-            logger.exception(
-                "Registration WhatsApp failed for student_id=%s from=%s to=%s: %s",
-                student_id,
-                self.settings.twilio_whatsapp_from,
-                phone,
-                exc,
-            )
-
     def send_payment_notifications(
         self,
         *,
         student_id: str,
         name: str,
         email: str,
-        phone: str,
         invoice_url: str,
         attachment_path: Path,
     ) -> None:
@@ -85,27 +61,5 @@ class NotificationService:
             logger.exception(
                 "Payment success email failed for student_id=%s: %s",
                 student_id,
-                exc,
-            )
-
-        try:
-            whatsapp = WhatsAppService(self.settings)
-            if self.settings.twilio_whatsapp_payment_content_sid:
-                whatsapp.send_template(
-                    phone=phone,
-                    content_sid=self.settings.twilio_whatsapp_payment_content_sid,
-                    content_variables={1: name, 2: invoice_url},
-                )
-            else:
-                whatsapp.send_message(
-                    phone,
-                    f"Hi {name}, your payment is confirmed. Invoice: {invoice_url}",
-                )
-        except Exception as exc:
-            logger.exception(
-                "Payment success WhatsApp failed for student_id=%s from=%s to=%s: %s",
-                student_id,
-                self.settings.twilio_whatsapp_from,
-                phone,
                 exc,
             )

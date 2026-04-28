@@ -110,7 +110,6 @@ def verify_payment(
         student_id=str(student.id),
         name=student.name,
         email=student.email,
-        phone=student.phone,
         invoice_url=invoice_url,
         attachment_path=invoice_path,
     )

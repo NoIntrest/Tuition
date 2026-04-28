@@ -47,7 +47,7 @@ class InvoiceService:
         rows = [
             ["Student Name", student.name],
             ["Email", student.email],
-            ["WhatsApp", student.phone],
+            ["Phone", student.phone],
             ["Course", student.course_type],
             ["Amount Paid", f"INR {amount_rupees:,.2f}"],
             ["Payment ID", payment.razorpay_payment_id or "N/A"],
