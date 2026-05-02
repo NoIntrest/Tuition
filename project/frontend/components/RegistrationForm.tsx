@@ -37,6 +37,15 @@ export function RegistrationForm() {
   const savings = originalPrice - price;
   const hasDiscount = originalPrice > price;
 
+  function resetRegistration() {
+    setForm(initialForm);
+    setStudent(null);
+    setOrder(null);
+    setInvoiceUrl(null);
+    setStatus("idle");
+    setError(null);
+  }
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
@@ -98,6 +107,68 @@ export function RegistrationForm() {
       setStatus("registered");
       setError(err instanceof Error ? err.message : "Payment failed to start");
     }
+  }
+
+  if (status === "confirmed" && student) {
+    return (
+      <section id="register" className="bg-white px-4 py-14 shadow-soft sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl">
+          <div className="rounded-2xl border border-leaf/20 bg-gradient-to-br from-[#f4fbf7] via-white to-[#eef8f2] p-8 text-center shadow-soft sm:p-12">
+            <p className="text-sm font-semibold uppercase tracking-wide text-leaf">
+              Payment successful
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold text-ink sm:text-4xl">
+              Your seat is confirmed
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600">
+              We have received your payment for {selectedCourse.label}. Your registration is
+              complete, and your confirmation details are shown below.
+            </p>
+
+            <div className="mt-8 grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-left sm:grid-cols-2">
+              <div>
+                <p className="text-sm font-medium text-slate-500">Student name</p>
+                <p className="mt-1 text-lg font-semibold text-ink">{student.name}</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-slate-500">Course</p>
+                <p className="mt-1 text-lg font-semibold text-ink">{selectedCourse.label}</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-slate-500">Email</p>
+                <p className="mt-1 text-lg font-semibold text-ink">{student.email}</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-slate-500">Amount paid</p>
+                <p className="mt-1 text-lg font-semibold text-ink">
+                  INR {price.toLocaleString("en-IN")}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              {invoiceUrl && (
+                <a
+                  className="rounded-md bg-leaf px-5 py-3 font-semibold text-white transition hover:bg-[#27694c]"
+                  href={invoiceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View invoice
+                </a>
+              )}
+              <button
+                className="rounded-md border border-slate-300 px-5 py-3 font-semibold text-ink transition hover:bg-slate-50"
+                type="button"
+                onClick={resetRegistration}
+              >
+                Register another learner
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
   }
 
   return (
