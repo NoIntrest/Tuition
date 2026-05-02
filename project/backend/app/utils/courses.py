@@ -3,6 +3,7 @@ from typing import Final
 COURSE_NAMES: Final[dict[str, str]] = {
     "python-bootcamp": "Python Bootcamp",
     "ai-masterclass": "AI Masterclass",
+    "trial": "Trial",
 }
 
 

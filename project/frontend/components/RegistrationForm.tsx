@@ -35,6 +35,7 @@ export function RegistrationForm() {
   const originalPrice = selectedCourse.originalPrice;
   const price = order ? order.amount / 100 : selectedCourse.price;
   const savings = originalPrice - price;
+  const hasDiscount = originalPrice > price;
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -124,13 +125,17 @@ export function RegistrationForm() {
                 <p className="text-3xl font-semibold text-ink">
                   INR {price.toLocaleString("en-IN")}
                 </p>
-                <p className="pb-1 text-lg text-slate-400 line-through">
-                  INR {originalPrice.toLocaleString("en-IN")}
-                </p>
+                {hasDiscount && (
+                  <p className="pb-1 text-lg text-slate-400 line-through">
+                    INR {originalPrice.toLocaleString("en-IN")}
+                  </p>
+                )}
               </div>
-              <p className="mt-2 text-sm font-medium text-leaf">
-                Save INR {savings.toLocaleString("en-IN")} on registration
-              </p>
+              {hasDiscount && (
+                <p className="mt-2 text-sm font-medium text-leaf">
+                  Save INR {savings.toLocaleString("en-IN")} on registration
+                </p>
+              )}
             </div>
             <span className="rounded-full bg-sun px-3 py-1 text-sm font-semibold text-ink">
               Offer live

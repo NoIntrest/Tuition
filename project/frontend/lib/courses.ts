@@ -27,6 +27,15 @@ export const COURSE_OPTIONS: CourseOption[] = [
     price: 399,
     originalPrice: 499,
   },
+  {
+    id: "trial",
+    label: "Trial",
+    subtitle: "One-rupee test payment",
+    checkoutName: "Trial",
+    checkoutDescription: "Trial registration fee",
+    price: 1,
+    originalPrice: 1,
+  },
 ];
 
 export const COURSE_OPTIONS_BY_ID = Object.fromEntries(
