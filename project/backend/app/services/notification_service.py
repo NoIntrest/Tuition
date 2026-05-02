@@ -17,14 +17,15 @@ class NotificationService:
         student_id: str,
         name: str,
         email: str,
+        course_name: str,
     ) -> None:
         try:
             EmailService(self.settings).send_email(
                 to_email=email,
-                subject="Python Bootcamp registration received",
+                subject=f"{course_name} registration received",
                 body=(
                     f"Hi {name},\n\n"
-                    "Your Python Bootcamp registration has been received. "
+                    f"Your registration for {course_name} has been received. "
                     "Please complete payment to confirm your seat. "
                     "After payment, your invoice will be sent to this email address.\n\n"
                     "Thank you."
@@ -43,16 +44,17 @@ class NotificationService:
         student_id: str,
         name: str,
         email: str,
+        course_name: str,
         invoice_url: str,
         attachment_path: Path,
     ) -> None:
         try:
             EmailService(self.settings).send_email(
                 to_email=email,
-                subject="Python Bootcamp payment confirmed",
+                subject=f"{course_name} payment confirmed",
                 body=(
                     f"Hi {name},\n\n"
-                    "Your Python Bootcamp payment is confirmed. Your invoice is attached.\n\n"
+                    f"Your payment for {course_name} is confirmed. Your invoice is attached.\n\n"
                     f"Invoice URL: {invoice_url}\n"
                 ),
                 attachment_path=attachment_path,

@@ -16,6 +16,7 @@ from app.services.invoice_service import InvoiceService
 from app.services.notification_service import NotificationService
 from app.services.payment_service import PaymentService
 from app.services.supabase_service import SupabaseStorageService
+from app.utils import get_course_name
 
 router = APIRouter(tags=["payments"])
 logger = logging.getLogger(__name__)
@@ -110,6 +111,7 @@ def verify_payment(
         student_id=str(student.id),
         name=student.name,
         email=student.email,
+        course_name=get_course_name(student.course_type),
         invoice_url=invoice_url,
         attachment_path=invoice_path,
     )

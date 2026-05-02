@@ -9,6 +9,7 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 
 from app.core.config import Settings
 from app.models import Payment, Student
+from app.utils import get_course_name
 
 
 class InvoiceService:
@@ -26,6 +27,7 @@ class InvoiceService:
         path = self.output_dir / f"{invoice_id}.pdf"
         amount_rupees = payment.amount / 100
         payment_date = datetime.now(UTC).strftime("%d %b %Y")
+        course_name = get_course_name(student.course_type)
 
         doc = SimpleDocTemplate(
             str(path),
@@ -37,7 +39,7 @@ class InvoiceService:
         )
         styles = getSampleStyleSheet()
         story: list[object] = [
-            Paragraph("Python Bootcamp Invoice", styles["Title"]),
+            Paragraph(f"{course_name} Invoice", styles["Title"]),
             Spacer(1, 10),
             Paragraph(f"Invoice ID: {invoice_id}", styles["Normal"]),
             Paragraph(f"Date: {payment_date}", styles["Normal"]),
@@ -48,7 +50,7 @@ class InvoiceService:
             ["Student Name", student.name],
             ["Email", student.email],
             ["Phone", student.phone],
-            ["Course", student.course_type],
+            ["Course", course_name],
             ["Amount Paid", f"INR {amount_rupees:,.2f}"],
             ["Payment ID", payment.razorpay_payment_id or "N/A"],
         ]

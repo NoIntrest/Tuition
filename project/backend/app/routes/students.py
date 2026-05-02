@@ -8,6 +8,7 @@ from app.routes.dependencies import get_current_admin
 from app.schemas.student import StudentCreate, StudentResponse
 from app.services.db_service import DatabaseService
 from app.services.notification_service import NotificationService
+from app.utils import get_course_name
 
 router = APIRouter(tags=["students"])
 
@@ -29,6 +30,7 @@ def register_student(
         student_id=str(student.id),
         name=student.name,
         email=student.email,
+        course_name=get_course_name(student.course_type),
     )
 
     return StudentResponse.model_validate(student)
