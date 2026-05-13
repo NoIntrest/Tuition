@@ -21,35 +21,25 @@ export default function Home() {
           className="object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/50 to-ink" />
-        <div className="pointer-events-none absolute right-[-8rem] top-10 hidden opacity-20 lg:block">
-          <Image
-            src="/logo.png"
-            alt=""
-            width={720}
-            height={720}
-            aria-hidden
-            className="h-auto w-[32rem] object-contain blur-[1px]"
-          />
-        </div>
         <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-center px-4 pb-20 pt-24 sm:px-6 lg:px-8">
-          <div className="mb-10 flex w-fit items-center gap-4">
-            <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-leaf/20 blur-2xl" />
+          <div className="mb-10 flex w-fit items-center gap-5 rounded-2xl border border-white/12 bg-black/28 px-5 py-4 shadow-[0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur-sm">
+            <div className="relative shrink-0">
+              <div className="absolute inset-0 rounded-full bg-leaf/35 blur-2xl" />
               <Image
                 src="/logo.png"
                 alt="Trauma Tantrum logo"
-                width={180}
-                height={56}
+                width={260}
+                height={82}
                 priority
-                className="relative h-12 w-auto object-contain drop-shadow-[0_10px_28px_rgba(136,255,79,0.18)] sm:h-14"
+                className="relative h-14 w-auto object-contain brightness-125 contrast-125 drop-shadow-[0_12px_30px_rgba(136,255,79,0.22)] sm:h-16"
               />
             </div>
-            <div className="h-px w-12 bg-gradient-to-r from-leaf/80 to-transparent" />
+            <div className="h-12 w-px bg-gradient-to-b from-transparent via-white/35 to-transparent" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sun">
+              <p className="text-xs font-semibold uppercase tracking-[0.32em] text-sun">
                 Trauma Tantrum
               </p>
-              <p className="mt-1 text-sm text-slate-200/90">Python Bootcamp Registration</p>
+              <p className="mt-1 text-base font-medium text-white/92">Python Bootcamp Registration</p>
             </div>
           </div>
           <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-sun">
