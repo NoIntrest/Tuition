@@ -21,23 +21,35 @@ export default function Home() {
           className="object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/50 to-ink" />
+        <div className="pointer-events-none absolute right-[-8rem] top-10 hidden opacity-20 lg:block">
+          <Image
+            src="/logo.png"
+            alt=""
+            width={720}
+            height={720}
+            aria-hidden
+            className="h-auto w-[32rem] object-contain blur-[1px]"
+          />
+        </div>
         <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-center px-4 pb-20 pt-24 sm:px-6 lg:px-8">
-          <div className="mb-10 inline-flex w-fit items-center gap-4 rounded-2xl border border-white/15 bg-black/45 px-4 py-3 shadow-2xl backdrop-blur">
-            <div className="rounded-xl bg-white/95 px-3 py-2">
+          <div className="mb-10 flex w-fit items-center gap-4">
+            <div className="relative">
+              <div className="absolute inset-0 rounded-full bg-leaf/20 blur-2xl" />
               <Image
                 src="/logo.png"
                 alt="Trauma Tantrum logo"
                 width={180}
                 height={56}
                 priority
-                className="h-10 w-auto object-contain sm:h-12"
+                className="relative h-12 w-auto object-contain drop-shadow-[0_10px_28px_rgba(136,255,79,0.18)] sm:h-14"
               />
             </div>
+            <div className="h-px w-12 bg-gradient-to-r from-leaf/80 to-transparent" />
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sun">
                 Trauma Tantrum
               </p>
-              <p className="mt-1 text-sm text-slate-200">Python Bootcamp Registration</p>
+              <p className="mt-1 text-sm text-slate-200/90">Python Bootcamp Registration</p>
             </div>
           </div>
           <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-sun">
