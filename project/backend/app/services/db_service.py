@@ -1,10 +1,12 @@
+from decimal import Decimal, ROUND_HALF_UP
+from datetime import UTC, datetime
 from uuid import UUID
 
 from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
-from app.models import AdminUser, Invoice, Payment, Student
+from app.models import AdminUser, Invoice, PaidStudent, Payment, Student
 from app.schemas.student import StudentCreate
 
 
@@ -48,6 +50,38 @@ class DatabaseService:
         self.db.refresh(payment)
         return payment
 
+    def upsert_paid_student(self, payment: Payment, *, commit: bool = True) -> PaidStudent:
+        stmt = select(PaidStudent).where(PaidStudent.student_id == payment.student_id)
+        paid_student = self.db.execute(stmt).scalar_one_or_none()
+        if not paid_student:
+            paid_student = PaidStudent(
+                student_id=payment.student_id,
+                payment_id=payment.id,
+                paid_at=datetime.now(UTC),
+            )
+
+        student = payment.student
+        paid_student.payment_id = payment.id
+        paid_student.name = student.name
+        paid_student.email = student.email
+        paid_student.phone = student.phone
+        paid_student.course_type = student.course_type
+        paid_student.experience = student.experience
+        paid_student.preferred_time = student.preferred_time
+        paid_student.amount = payment.amount
+        paid_student.razorpay_order_id = payment.razorpay_order_id
+        paid_student.razorpay_payment_id = payment.razorpay_payment_id or ""
+        paid_student.student_status = student.status
+        paid_student.payment_status = payment.status
+        if payment.status == "success":
+            paid_student.paid_at = paid_student.paid_at or datetime.now(UTC)
+
+        self.db.add(paid_student)
+        if commit:
+            self.db.commit()
+            self.db.refresh(paid_student)
+        return paid_student
+
     def save_invoice(self, invoice_id: str, student_id: UUID, invoice_url: str) -> Invoice:
         invoice = Invoice(id=invoice_id, student_id=student_id, invoice_url=invoice_url)
         self.db.add(invoice)
@@ -61,6 +95,58 @@ class DatabaseService:
     def list_students(self, limit: int = 100) -> list[Student]:
         stmt = select(Student).order_by(desc(Student.created_at)).limit(limit)
         return list(self.db.execute(stmt).scalars().all())
+
+    def list_paid_students(self, limit: int | None = 500) -> list[PaidStudent]:
+        stmt = select(PaidStudent).order_by(desc(PaidStudent.paid_at))
+        if limit is not None:
+            stmt = stmt.limit(limit)
+        return list(self.db.execute(stmt).scalars().all())
+
+    def list_paid_students_report_rows(self, limit: int | None = 500) -> list[dict[str, str]]:
+        rows: list[dict[str, str]] = []
+        for paid_student in self.list_paid_students(limit=limit):
+            paid_at = paid_student.paid_at.astimezone(UTC).isoformat() if paid_student.paid_at else ""
+            rows.append(
+                {
+                    "name": paid_student.name,
+                    "email": paid_student.email,
+                    "phone": paid_student.phone,
+                    "course_type": paid_student.course_type,
+                    "experience": paid_student.experience,
+                    "preferred_time": paid_student.preferred_time,
+                    "amount": self._format_amount_inr(paid_student.amount),
+                    "razorpay_order_id": paid_student.razorpay_order_id,
+                    "razorpay_payment_id": paid_student.razorpay_payment_id,
+                    "student_status": paid_student.student_status,
+                    "payment_status": paid_student.payment_status,
+                    "paid_at": paid_at,
+                }
+            )
+        return rows
+
+    def _format_amount_inr(self, amount_paise: int) -> str:
+        rupees = (Decimal(amount_paise) / Decimal("100")).quantize(
+            Decimal("0.01"),
+            rounding=ROUND_HALF_UP,
+        )
+        return f"INR {rupees:,.2f}"
+
+    def sync_paid_students_from_successful_payments(self) -> int:
+        stmt = (
+            select(Payment)
+            .join(Payment.student)
+            .where(Payment.status == "success")
+            .order_by(desc(Payment.created_at))
+        )
+        payments = list(self.db.execute(stmt).scalars().all())
+        synced = 0
+        for payment in payments:
+            self.upsert_paid_student(payment, commit=False)
+            synced += 1
+
+        if synced:
+            self.db.commit()
+        return synced
 
     def get_admin_by_email(self, email: str) -> AdminUser | None:
         stmt = select(AdminUser).where(AdminUser.email == email.lower())

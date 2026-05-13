@@ -84,6 +84,8 @@ def verify_payment(
     invoice_id = invoice_service.invoice_id_for_payment(payment)
     existing_invoice = db_service.get_invoice(invoice_id)
     if existing_invoice:
+        if payment.status == "success":
+            db_service.upsert_paid_student(payment)
         return VerifyPaymentResponse(
             payment_status=payment.status,
             student_status=payment.student.status,
@@ -92,6 +94,8 @@ def verify_payment(
 
     if payment.status != "success":
         payment = db_service.mark_payment_success(payment, payload.razorpay_payment_id)
+    db_service.upsert_paid_student(payment)
+    paid_students_report = db_service.list_paid_students_report_rows(limit=None)
 
     student = payment.student
     _, invoice_path = invoice_service.generate_invoice(student, payment)
@@ -114,6 +118,11 @@ def verify_payment(
         course_name=get_course_name(student.course_type),
         invoice_url=invoice_url,
         attachment_path=invoice_path,
+    )
+    background_tasks.add_task(
+        NotificationService(settings).send_paid_students_report,
+        recipient_email=settings.paid_students_report_recipient,
+        paid_students=paid_students_report,
     )
 
     return VerifyPaymentResponse(

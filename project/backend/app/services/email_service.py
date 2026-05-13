@@ -1,5 +1,6 @@
 import base64
 import json
+import mimetypes
 import smtplib
 from email.message import EmailMessage
 from pathlib import Path
@@ -57,10 +58,14 @@ class EmailService:
 
         if attachment_path:
             data = attachment_path.read_bytes()
+            mime_type, _ = mimetypes.guess_type(attachment_path.name)
+            maintype, subtype = ("application", "octet-stream")
+            if mime_type and "/" in mime_type:
+                maintype, subtype = mime_type.split("/", maxsplit=1)
             message.add_attachment(
                 data,
-                maintype="application",
-                subtype="pdf",
+                maintype=maintype,
+                subtype=subtype,
                 filename=attachment_path.name,
             )
 

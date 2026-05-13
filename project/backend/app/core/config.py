@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     brevo_api_base_url: str = "https://api.brevo.com/v3"
 
     admin_email: str = "admin@example.com"
+    paid_students_report_email: str | None = Field(default=None, alias="PAID_STUDENTS_REPORT_EMAIL")
     admin_password: str = Field(alias="ADMIN_PASSWORD")
     jwt_secret_key: str = Field(alias="JWT_SECRET_KEY")
     jwt_algorithm: str = "HS256"
@@ -112,6 +113,10 @@ class Settings(BaseSettings):
                 raise ValueError("Course prices must be positive integer paise values")
             prices[course] = amount
         return prices
+
+    @property
+    def paid_students_report_recipient(self) -> str:
+        return self.paid_students_report_email or self.admin_email
 
 
 @lru_cache

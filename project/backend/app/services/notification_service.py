@@ -1,5 +1,9 @@
+import csv
 import logging
+from datetime import datetime
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+from typing import Any
 
 from app.core.config import Settings
 from app.services.email_service import EmailService
@@ -65,3 +69,58 @@ class NotificationService:
                 student_id,
                 exc,
             )
+
+    def send_paid_students_report(
+        self,
+        *,
+        recipient_email: str,
+        paid_students: list[dict[str, Any]],
+    ) -> None:
+        report_path: Path | None = None
+        try:
+            report_path = self._build_paid_students_report(paid_students)
+            EmailService(self.settings).send_email(
+                to_email=recipient_email,
+                subject="Paid students report",
+                body=(
+                    f"Attached is the latest paid students report.\n\n"
+                    f"Total paid students: {len(paid_students)}\n"
+                    f"Generated at: {datetime.now().strftime('%d %b %Y %I:%M %p')}\n"
+                ),
+                attachment_path=report_path,
+            )
+        except Exception as exc:
+            logger.exception("Paid students report email failed for %s: %s", recipient_email, exc)
+        finally:
+            if report_path and report_path.exists():
+                report_path.unlink(missing_ok=True)
+
+    def _build_paid_students_report(self, paid_students: list[dict[str, Any]]) -> Path:
+        fieldnames = [
+            "name",
+            "email",
+            "phone",
+            "course_type",
+            "experience",
+            "preferred_time",
+            "amount",
+            "razorpay_order_id",
+            "razorpay_payment_id",
+            "student_status",
+            "payment_status",
+            "paid_at",
+        ]
+
+        with NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            newline="",
+            prefix="paid-students-",
+            suffix=".csv",
+            delete=False,
+        ) as temp_file:
+            writer = csv.DictWriter(temp_file, fieldnames=fieldnames)
+            writer.writeheader()
+            for paid_student in paid_students:
+                writer.writerow({field: paid_student.get(field, "") for field in fieldnames})
+            return Path(temp_file.name)

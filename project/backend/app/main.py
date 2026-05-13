@@ -22,8 +22,13 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     if settings.auto_create_tables:
         Base.metadata.create_all(bind=engine)
         with SessionLocal() as db:
-            DatabaseService(db).ensure_admin(settings.admin_email, settings.admin_password)
-        logger.info("Database tables checked and admin bootstrap completed")
+            db_service = DatabaseService(db)
+            db_service.ensure_admin(settings.admin_email, settings.admin_password)
+            synced_paid_students = db_service.sync_paid_students_from_successful_payments()
+        logger.info(
+            "Database tables checked, admin bootstrap completed, synced_paid_students=%s",
+            synced_paid_students,
+        )
     yield
 
 

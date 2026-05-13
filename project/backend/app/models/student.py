@@ -27,3 +27,9 @@ class Student(Base):
 
     payments = relationship("Payment", back_populates="student", cascade="all, delete-orphan")
     invoices = relationship("Invoice", back_populates="student", cascade="all, delete-orphan")
+    paid_student = relationship(
+        "PaidStudent",
+        back_populates="student",
+        cascade="all, delete-orphan",
+        uselist=False,
+    )
