@@ -22,26 +22,6 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/50 to-ink" />
         <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-center px-4 pb-20 pt-24 sm:px-6 lg:px-8">
-          <div className="mb-10 flex w-fit items-center gap-5 rounded-2xl border border-sun/30 bg-[linear-gradient(135deg,rgba(255,248,232,0.96),rgba(255,255,255,0.9))] px-5 py-4 shadow-[0_20px_55px_rgba(0,0,0,0.24)] backdrop-blur-sm">
-            <div className="relative shrink-0">
-              <div className="absolute inset-0 rounded-full bg-leaf/15 blur-2xl" />
-              <Image
-                src="/logo.png"
-                alt="Trauma Tantrum logo"
-                width={260}
-                height={82}
-                priority
-                className="relative h-14 w-auto object-contain drop-shadow-[0_10px_24px_rgba(136,255,79,0.16)] sm:h-16"
-              />
-            </div>
-            <div className="h-12 w-px bg-gradient-to-b from-transparent via-slate-300 to-transparent" />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.32em] text-coral">
-                Trauma Tantrum
-              </p>
-              <p className="mt-1 text-base font-medium text-ink">Python Bootcamp Registration</p>
-            </div>
-          </div>
           <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-sun">
             Live online cohort
           </p>

@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Trauma Tantrum | Python Bootcamp Registration",
-  description: "Register and pay securely for the Trauma Tantrum Python Bootcamp.",
+  title: "Python Bootcamp Registration",
+  description: "Register and pay securely for the Python Bootcamp.",
 };
 
 export default function RootLayout({
