@@ -27,7 +27,6 @@ export function RegistrationForm() {
   const [form, setForm] = useState<StudentPayload>(initialForm);
   const [student, setStudent] = useState<StudentResponse | null>(null);
   const [order, setOrder] = useState<CreateOrderResponse | null>(null);
-  const [invoiceUrl, setInvoiceUrl] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -41,7 +40,6 @@ export function RegistrationForm() {
     setForm(initialForm);
     setStudent(null);
     setOrder(null);
-    setInvoiceUrl(null);
     setStatus("idle");
     setError(null);
   }
@@ -86,8 +84,7 @@ export function RegistrationForm() {
         theme: { color: "#2f7d5a" },
         handler: async (response: RazorpaySuccessResponse) => {
           try {
-            const verified = await verifyPayment(response);
-            setInvoiceUrl(verified.invoice_url);
+            await verifyPayment(response);
             setStatus("confirmed");
           } catch (err) {
             setStatus("registered");
@@ -122,7 +119,8 @@ export function RegistrationForm() {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600">
               We have received your payment for {selectedCourse.label}. Your registration is
-              complete, and your confirmation details are shown below.
+              complete, and your confirmation details are shown below. Your invoice has been sent
+              to your email for privacy.
             </p>
 
             <div className="mt-8 grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-left sm:grid-cols-2">
@@ -147,16 +145,6 @@ export function RegistrationForm() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              {invoiceUrl && (
-                <a
-                  className="rounded-md bg-leaf px-5 py-3 font-semibold text-white transition hover:bg-[#27694c]"
-                  href={invoiceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View invoice
-                </a>
-              )}
               <button
                 className="rounded-md border border-slate-300 px-5 py-3 font-semibold text-ink transition hover:bg-slate-50"
                 type="button"
@@ -292,16 +280,9 @@ export function RegistrationForm() {
           {status === "confirmed" ? (
             <div className="rounded-md border border-leaf/30 bg-leaf/10 px-4 py-4">
               <p className="font-semibold text-leaf">Payment confirmed</p>
-              {invoiceUrl && (
-                <a
-                  className="mt-2 inline-block text-sm font-semibold text-ink underline"
-                  href={invoiceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View invoice
-                </a>
-              )}
+              <p className="mt-2 text-sm text-ink">
+                Your invoice has been sent to your email address.
+              </p>
             </div>
           ) : (
             <div className="flex flex-wrap gap-3">

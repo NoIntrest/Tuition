@@ -23,4 +23,4 @@ class VerifyPaymentRequest(BaseModel):
 class VerifyPaymentResponse(BaseModel):
     payment_status: str
     student_status: str
-    invoice_url: str
+    invoice_url: str | None = None

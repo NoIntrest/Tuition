@@ -63,6 +63,7 @@ class Settings(BaseSettings):
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
     invoice_output_dir: str = "generated/invoices"
     auto_create_tables: bool = True
+    expose_api_docs: bool = False
 
     model_config = SettingsConfigDict(
         env_file=".env",

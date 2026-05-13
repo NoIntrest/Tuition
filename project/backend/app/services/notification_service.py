@@ -49,7 +49,6 @@ class NotificationService:
         name: str,
         email: str,
         course_name: str,
-        invoice_url: str,
         attachment_path: Path,
     ) -> None:
         try:
@@ -59,7 +58,7 @@ class NotificationService:
                 body=(
                     f"Hi {name},\n\n"
                     f"Your payment for {course_name} is confirmed. Your invoice is attached.\n\n"
-                    f"Invoice URL: {invoice_url}\n"
+                    "For privacy, invoice files are not shared on a public link.\n"
                 ),
                 attachment_path=attachment_path,
             )

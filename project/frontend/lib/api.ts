@@ -28,7 +28,7 @@ export type CreateOrderResponse = {
 export type VerifyPaymentResponse = {
   payment_status: string;
   student_status: string;
-  invoice_url: string;
+  invoice_url: string | null;
 };
 
 async function request<T>(path: string, init: RequestInit): Promise<T> {

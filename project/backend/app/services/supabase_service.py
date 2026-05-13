@@ -24,6 +24,4 @@ class SupabaseStorageService:
                     "upsert": "true",
                 },
             )
-        return self.client.storage.from_(
-            self.settings.supabase_invoice_bucket
-        ).get_public_url(storage_path)
+        return storage_path

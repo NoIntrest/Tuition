@@ -89,7 +89,7 @@ def verify_payment(
         return VerifyPaymentResponse(
             payment_status=payment.status,
             student_status=payment.student.status,
-            invoice_url=existing_invoice.invoice_url,
+            invoice_url=None,
         )
 
     if payment.status != "success":
@@ -116,7 +116,6 @@ def verify_payment(
         name=student.name,
         email=student.email,
         course_name=get_course_name(student.course_type),
-        invoice_url=invoice_url,
         attachment_path=invoice_path,
     )
     background_tasks.add_task(
@@ -128,5 +127,5 @@ def verify_payment(
     return VerifyPaymentResponse(
         payment_status=payment.status,
         student_status=student.status,
-        invoice_url=invoice_url,
+        invoice_url=None,
     )

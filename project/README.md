@@ -66,10 +66,10 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 2. Copy the PostgreSQL connection string into `DATABASE_URL`. Include `sslmode=require`.
 3. Copy the project URL into `SUPABASE_URL`.
 4. Use the service role key for `SUPABASE_KEY` because the backend uploads invoices.
-5. Create a public Storage bucket named `invoices`.
+5. Create a private Storage bucket named `invoices`.
 6. Tables are auto-created on startup when `AUTO_CREATE_TABLES=true`. For stricter production workflows, set it to `false` after first deploy and manage schema changes with migrations.
 
-The application creates these tables: `students`, `payments`, `invoices`, and `admin_users`.
+The application creates these tables: `students`, `payments`, `invoices`, `paid_students`, and `admin_users`.
 
 ## Razorpay Setup
 
@@ -135,6 +135,8 @@ docker compose up --build
 - `GET /api/students` with Bearer token
 - `GET /health`
 
+By default, `/docs`, `/redoc`, and the OpenAPI schema are disabled in production. Set `EXPOSE_API_DOCS=true` only when you intentionally want them visible.
+
 ## Deployment
 
 ### Frontend on Vercel
@@ -154,12 +156,13 @@ uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
 4. Set `CORS_ORIGINS` to your Vercel domain.
-5. Ensure Supabase Storage bucket `invoices` exists and is public.
+5. Ensure Supabase Storage bucket `invoices` exists and is private.
 
 ## Production Notes
 
 - Rotate `JWT_SECRET_KEY` and never use the example admin password.
 - Keep `SUPABASE_KEY` server-side only.
+- Keep the `invoices` bucket private. Students receive invoices by email attachment instead of a public link.
 - Use Razorpay webhooks for additional reconciliation if you later need asynchronous payment status recovery.
 - Email failures are logged without reversing a verified payment.
 - Invoices are generated locally under `backend/generated/invoices` and uploaded to Supabase Storage.
