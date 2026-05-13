@@ -22,6 +22,24 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/50 to-ink" />
         <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-center px-4 pb-20 pt-24 sm:px-6 lg:px-8">
+          <div className="mb-10 inline-flex w-fit items-center gap-4 rounded-2xl border border-white/15 bg-black/45 px-4 py-3 shadow-2xl backdrop-blur">
+            <div className="rounded-xl bg-white/95 px-3 py-2">
+              <Image
+                src="/logo.png"
+                alt="Trauma Tantrum logo"
+                width={180}
+                height={56}
+                priority
+                className="h-10 w-auto object-contain sm:h-12"
+              />
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sun">
+                Trauma Tantrum
+              </p>
+              <p className="mt-1 text-sm text-slate-200">Python Bootcamp Registration</p>
+            </div>
+          </div>
           <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-sun">
             Live online cohort
           </p>
