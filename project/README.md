@@ -158,8 +158,9 @@ This keeps everything on Vercel without needing Railway, and the browser still t
 
 1. Import `backend/` as a new Vercel project root.
 2. The repo now includes `backend/index.py`, so Vercel can detect the FastAPI `app` entrypoint directly.
-3. Add all backend environment variables from `backend/.env.example`.
-4. For Vercel, set:
+3. Do not add a custom `functions` pattern in `vercel.json`; the FastAPI deployment works with zero-config detection for `index.py`.
+4. Add all backend environment variables from `backend/.env.example`.
+5. For Vercel, set:
 
 ```env
 DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@db.YOUR_PROJECT_REF.supabase.co:6543/postgres?sslmode=require
@@ -169,8 +170,8 @@ INVOICE_OUTPUT_DIR=/tmp/invoices
 AUTO_CREATE_TABLES=true
 ```
 
-5. After the first successful production deploy, change `AUTO_CREATE_TABLES=false` to avoid doing schema/bootstrap work on cold starts.
-6. Redeploy and verify:
+6. After the first successful production deploy, change `AUTO_CREATE_TABLES=false` to avoid doing schema/bootstrap work on cold starts.
+7. Redeploy and verify:
 
 ```text
 https://your-backend-project.vercel.app/health

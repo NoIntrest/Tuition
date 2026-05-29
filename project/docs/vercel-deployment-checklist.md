@@ -13,6 +13,7 @@ Project settings:
 
 - Framework Preset: `Other`
 - Root Directory: `project/backend`
+- Do not add a custom `functions` glob in `vercel.json`; Vercel can detect `index.py` automatically for FastAPI
 
 Production environment variables:
 
