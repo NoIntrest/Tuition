@@ -1,4 +1,7 @@
+import logging
+
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
@@ -11,6 +14,7 @@ from app.services.notification_service import NotificationService
 from app.utils import get_course_name
 
 router = APIRouter(tags=["students"])
+logger = logging.getLogger(__name__)
 
 
 @router.post("/register", response_model=StudentResponse, status_code=status.HTTP_201_CREATED)
@@ -23,7 +27,15 @@ def register_student(
     if payload.course_type not in settings.course_prices:
         raise HTTPException(status_code=400, detail="Unsupported course type")
 
-    student = DatabaseService(db).create_student(payload)
+    try:
+        student = DatabaseService(db).create_student(payload)
+    except SQLAlchemyError as exc:
+        db.rollback()
+        logger.exception("Student registration database write failed: %s", exc)
+        raise HTTPException(
+            status_code=500,
+            detail="Student registration failed due to a database write error. Check backend logs and table setup.",
+        ) from exc
 
     background_tasks.add_task(
         NotificationService(settings).send_registration_notifications,
