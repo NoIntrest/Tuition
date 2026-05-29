@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 from json import JSONDecodeError, loads
 from typing import Annotated, Any
@@ -25,6 +26,12 @@ def _origin_variants(origin: str) -> list[str]:
     port = f":{parsed.port}" if parsed.port else ""
     variant = f"{parsed.scheme}://{variant_hostname}{port}"
     return list(dict.fromkeys([normalized, variant]))
+
+
+def _default_invoice_output_dir() -> str:
+    if os.getenv("VERCEL"):
+        return "/tmp/invoices"
+    return "generated/invoices"
 
 
 class Settings(BaseSettings):
@@ -61,7 +68,7 @@ class Settings(BaseSettings):
 
     frontend_url: str = "http://localhost:3000"
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
-    invoice_output_dir: str = "generated/invoices"
+    invoice_output_dir: str = _default_invoice_output_dir()
     auto_create_tables: bool = True
     expose_api_docs: bool = False
 

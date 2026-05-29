@@ -57,17 +57,21 @@ Also set the production values for `JWT_SECRET_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSW
 Copy `frontend/.env.example` to `frontend/.env.local` and set:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:8000
+BACKEND_ORIGIN=http://localhost:8000
+NEXT_PUBLIC_API_URL=
 ```
+
+Leave `NEXT_PUBLIC_API_URL` empty when you want the frontend to call relative `/api/*` routes through a Vercel rewrite.
 
 ## Supabase Setup
 
 1. Create a free Supabase project.
 2. Copy the PostgreSQL connection string into `DATABASE_URL`. Include `sslmode=require`.
-3. Copy the project URL into `SUPABASE_URL`.
-4. Use the service role key for `SUPABASE_KEY` because the backend uploads invoices.
-5. Create a private Storage bucket named `invoices`.
-6. Tables are auto-created on startup when `AUTO_CREATE_TABLES=true`. For stricter production workflows, set it to `false` after first deploy and manage schema changes with migrations.
+3. If you deploy the backend to Vercel, use the Supabase transaction pooler connection string on port `6543` for `DATABASE_URL`.
+4. Copy the project URL into `SUPABASE_URL`.
+5. Use the service role key for `SUPABASE_KEY` because the backend uploads invoices.
+6. Create a private Storage bucket named `invoices`.
+7. Tables are auto-created on startup when `AUTO_CREATE_TABLES=true`. For stricter production workflows, set it to `false` after first deploy and manage schema changes with migrations.
 
 The application creates these tables: `students`, `payments`, `invoices`, `paid_students`, and `admin_users`.
 
@@ -139,30 +143,63 @@ By default, `/docs`, `/redoc`, and the OpenAPI schema are disabled in production
 
 ## Deployment
 
+### Recommended Vercel setup
+
+Use two Vercel projects from the same repo:
+
+1. `frontend/` as your existing Next.js project.
+2. `backend/` as a second Vercel project for FastAPI.
+
+Then keep the user-facing site on the frontend domain and proxy `/api/*` to the backend project.
+
+This keeps everything on Vercel without needing Railway, and the browser still talks to a single public origin.
+
+### Backend on Vercel
+
+1. Import `backend/` as a new Vercel project root.
+2. The repo now includes `backend/index.py`, so Vercel can detect the FastAPI `app` entrypoint directly.
+3. Add all backend environment variables from `backend/.env.example`.
+4. For Vercel, set:
+
+```env
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@db.YOUR_PROJECT_REF.supabase.co:6543/postgres?sslmode=require
+FRONTEND_URL=https://your-frontend-domain.vercel.app
+CORS_ORIGINS=https://your-frontend-domain.vercel.app
+INVOICE_OUTPUT_DIR=/tmp/invoices
+AUTO_CREATE_TABLES=true
+```
+
+5. After the first successful production deploy, change `AUTO_CREATE_TABLES=false` to avoid doing schema/bootstrap work on cold starts.
+6. Redeploy and verify:
+
+```text
+https://your-backend-project.vercel.app/health
+```
+
 ### Frontend on Vercel
 
 1. Import `frontend/` as the Vercel project root.
-2. Set `NEXT_PUBLIC_API_URL` to your deployed backend URL.
-3. Deploy.
+2. Set:
 
-### Backend on Railway or Fly.io
-
-1. Use `backend/` as the service root.
-2. Set all backend environment variables.
-3. Use the Dockerfile or run:
-
-```bash
-uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```env
+BACKEND_ORIGIN=https://your-backend-project.vercel.app
+NEXT_PUBLIC_API_URL=
 ```
 
-4. Set `CORS_ORIGINS` to your Vercel domain.
-5. Ensure Supabase Storage bucket `invoices` exists and is private.
+3. Deploy.
+4. The frontend now rewrites `/api/:path*` and `/health` to `BACKEND_ORIGIN`, so your browser stays on the frontend domain while the FastAPI app runs in the backend project.
+
+### If you want one Vercel project
+
+Vercel's current multi-service setup for combining a frontend and a separate Python backend inside one project uses Services, which is not the safest assumption for a regular migration path. The stable path today is two Vercel projects plus a rewrite.
 
 ## Production Notes
 
 - Rotate `JWT_SECRET_KEY` and never use the example admin password.
 - Keep `SUPABASE_KEY` server-side only.
 - Keep the `invoices` bucket private. Students receive invoices by email attachment instead of a public link.
+- On Vercel, the filesystem is read-only except for `/tmp`, so invoices should be generated under `/tmp/invoices`.
+- On Vercel, prefer the Supabase transaction pooler connection string and avoid large app-side SQLAlchemy pools.
 - Use Razorpay webhooks for additional reconciliation if you later need asynchronous payment status recovery.
 - Email failures are logged without reversing a verified payment.
-- Invoices are generated locally under `backend/generated/invoices` and uploaded to Supabase Storage.
+- Locally, invoices are generated under `backend/generated/invoices`; on Vercel they are generated under `/tmp/invoices` and then uploaded to Supabase Storage.

@@ -1,7 +1,7 @@
 const configuredApiBaseUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
 
 export const API_BASE_URL =
-  configuredApiBaseUrl?.replace(/\/+$/, "") || "http://localhost:8000";
+  configuredApiBaseUrl?.replace(/\/+$/, "") || "";
 
 export type StudentPayload = {
   name: string;
@@ -43,7 +43,7 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
     });
   } catch {
     throw new Error(
-      `Cannot reach the backend at ${API_BASE_URL}. If the API is running, check CORS and NEXT_PUBLIC_API_URL, then try again.`,
+      `Cannot reach the backend at ${API_BASE_URL || "the current site origin"}. Check BACKEND_ORIGIN or NEXT_PUBLIC_API_URL, then try again.`,
     );
   }
   const data = await response.json().catch(() => ({}));

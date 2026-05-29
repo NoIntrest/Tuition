@@ -1,18 +1,25 @@
+import os
 from collections.abc import Generator
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 
 settings = get_settings()
 
-engine = create_engine(
-    str(settings.database_url),
-    pool_pre_ping=True,
-    pool_size=5,
-    max_overflow=10,
-)
+engine_kwargs: dict[str, object] = {
+    "pool_pre_ping": True,
+}
+
+if os.getenv("VERCEL") or settings.invoice_output_dir.startswith("/tmp/"):
+    engine_kwargs["poolclass"] = NullPool
+else:
+    engine_kwargs["pool_size"] = 5
+    engine_kwargs["max_overflow"] = 10
+
+engine = create_engine(str(settings.database_url), **engine_kwargs)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
