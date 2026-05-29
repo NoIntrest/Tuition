@@ -4,17 +4,66 @@
 
 :root {
   color-scheme: light;
-  background: #f8faf8;
+  --background: 0.98 0.01 80;
+  --foreground: 0.22 0.02 75;
+  --card: 1 0 0;
+  --card-foreground: 0.22 0.02 75;
+  --popover: 1 0 0;
+  --popover-foreground: 0.22 0.02 75;
+  --primary: 0.3 0.03 60;
+  --primary-foreground: 0.98 0.01 80;
+  --secondary: 0.93 0.015 75;
+  --secondary-foreground: 0.25 0.03 60;
+  --muted: 0.95 0.01 75;
+  --muted-foreground: 0.48 0.02 72;
+  --accent: 0.94 0.02 70;
+  --accent-foreground: 0.25 0.03 60;
+  --destructive: 0.94 0.03 25;
+  --destructive-foreground: 0.55 0.2 27;
+  --border: 0.9 0.01 75;
+  --input: 0.9 0.01 75;
+  --ring: 0.3 0.03 60;
+  --radius: 0.75rem;
+  --icon-accent: 0.55 0.11 190;
 }
 
 body {
   margin: 0;
-  background: #f8faf8;
-  color: #17202a;
+  background: oklch(var(--background));
+  color: oklch(var(--foreground));
 }
 
 button,
 input,
 select {
   font: inherit;
+}
+
+.dark {
+  --background: 0.24 0.02 70;
+  --foreground: 0.98 0 0;
+  --card: 0.28 0.02 70;
+  --card-foreground: 0.98 0 0;
+  --popover: 0.28 0.02 70;
+  --popover-foreground: 0.98 0 0;
+  --primary: 0.72 0.05 75;
+  --primary-foreground: 0.22 0.02 75;
+  --secondary: 0.35 0.02 70;
+  --secondary-foreground: 0.98 0 0;
+  --muted: 0.34 0.02 70;
+  --muted-foreground: 0.8 0.01 70;
+  --accent: 0.38 0.03 70;
+  --accent-foreground: 0.98 0 0;
+  --destructive: 0.42 0.14 27;
+  --destructive-foreground: 0.985 0 0;
+  --border: 0.38 0.02 70;
+  --input: 0.38 0.02 70;
+  --ring: 0.72 0.05 75;
+  --icon-accent: 0.55 0.11 190;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { Loader2Icon } from "lucide-react";
 import {
   CreateOrderResponse,
   StudentPayload,
@@ -10,6 +11,7 @@ import {
   verifyPayment,
 } from "@/lib/api";
 import { COURSE_OPTIONS, COURSE_OPTIONS_BY_ID } from "@/lib/courses";
+import { Button } from "@/components/ui/button";
 import { RazorpaySuccessResponse, loadRazorpay } from "@/lib/razorpay";
 
 const initialForm: StudentPayload = {
@@ -286,22 +288,38 @@ export function RegistrationForm() {
             </div>
           ) : (
             <div className="flex flex-wrap gap-3">
-              <button
-                className="rounded-md bg-ink px-5 py-3 font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+              <Button
+                className="bg-ink px-5 py-3 font-semibold text-white hover:bg-slate-800 disabled:bg-slate-400"
                 type="submit"
                 disabled={status === "registering" || status === "paying" || Boolean(student)}
               >
+                {status === "registering" && (
+                  <Loader2Icon
+                    size={16}
+                    strokeWidth={1.5}
+                    data-icon="inline-start"
+                    className="mr-1 animate-spin"
+                  />
+                )}
                 {status === "registering" ? "Registering..." : student ? "Registered" : "Register"}
-              </button>
+              </Button>
               {student && (
-                <button
-                  className="rounded-md bg-leaf px-5 py-3 font-semibold text-white transition hover:bg-[#27694c] disabled:cursor-not-allowed disabled:bg-slate-400"
+                <Button
+                  className="bg-leaf px-5 py-3 font-semibold text-white hover:bg-[#27694c] disabled:bg-slate-400"
                   type="button"
                   disabled={status === "paying"}
                   onClick={payNow}
                 >
+                  {status === "paying" && (
+                    <Loader2Icon
+                      size={16}
+                      strokeWidth={1.5}
+                      data-icon="inline-start"
+                      className="mr-1 animate-spin"
+                    />
+                  )}
                   {status === "paying" ? "Opening checkout..." : "Pay securely"}
-                </button>
+                </Button>
               )}
             </div>
           )}
