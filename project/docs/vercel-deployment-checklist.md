@@ -37,6 +37,7 @@ ADMIN_EMAIL=admin@yourdomain.com
 PAID_STUDENTS_REPORT_EMAIL=reports@yourdomain.com
 ADMIN_PASSWORD=replace-with-a-strong-password
 JWT_SECRET_KEY=replace-with-a-long-random-secret
+CRON_SECRET=replace-with-a-long-random-secret
 FRONTEND_URL=https://your-frontend-domain.vercel.app
 CORS_ORIGINS=https://your-frontend-domain.vercel.app
 INVOICE_OUTPUT_DIR=/tmp/invoices
@@ -49,6 +50,7 @@ Value notes:
 - `DATABASE_URL`: use the Supabase transaction pooler connection string on port `6543`
 - `SUPABASE_KEY`: use the service role key, never the anon key
 - `BREVO_API_KEY`: recommended on Vercel; if you set this, email sends through Brevo HTTP API instead of SMTP
+- `CRON_SECRET`: protects the built-in keepalive endpoint used by Vercel Cron
 - `FRONTEND_URL` and `CORS_ORIGINS`: set both to your frontend production domain
 - `AUTO_CREATE_TABLES`: keep `true` only for the first successful production deploy, then change it to `false`
 
@@ -57,6 +59,7 @@ Deploy checks:
 1. Deploy the backend project.
 2. Open `https://your-backend-project.vercel.app/health`
 3. Confirm it returns `{"status":"ok"}`
+4. Confirm `CRON_SECRET` is set so Vercel can authenticate the daily keepalive request
 
 After first good deploy:
 
@@ -111,6 +114,16 @@ Deploy checks:
 - `SMTP_*` and `BREVO_API_KEY`: Brevo dashboard
 - `FRONTEND_URL`: your frontend Vercel production domain
 - `BACKEND_ORIGIN`: your backend Vercel production domain
+
+## Daily Supabase keepalive
+
+The backend root includes `vercel.json` with a daily cron for:
+
+```text
+/api/internal/db-keepalive
+```
+
+That endpoint runs a lightweight `SELECT 1` query against PostgreSQL. On the Supabase Free Plan, that daily activity stays well inside the 7-day inactivity window.
 
 ## Preview deployments
 

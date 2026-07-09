@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import app.models  # noqa: F401
 from app.core.config import get_settings
 from app.core.database import Base, SessionLocal, engine
-from app.routes import admin, payments, students
+from app.routes import admin, internal, payments, students
 from app.services.db_service import DatabaseService
 from app.utils.logging import configure_logging
 
@@ -58,3 +58,4 @@ def health_check() -> dict[str, str]:
 app.include_router(students.router, prefix=f"{settings.api_prefix}/students")
 app.include_router(payments.router, prefix=settings.api_prefix)
 app.include_router(admin.router, prefix=settings.api_prefix)
+app.include_router(internal.router, prefix=settings.api_prefix)

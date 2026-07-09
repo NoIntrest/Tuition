@@ -168,14 +168,18 @@ FRONTEND_URL=https://your-frontend-domain.vercel.app
 CORS_ORIGINS=https://your-frontend-domain.vercel.app
 INVOICE_OUTPUT_DIR=/tmp/invoices
 AUTO_CREATE_TABLES=true
+CRON_SECRET=replace-with-a-long-random-secret
 ```
 
 6. After the first successful production deploy, change `AUTO_CREATE_TABLES=false` to avoid doing schema/bootstrap work on cold starts.
-7. Redeploy and verify:
+7. Set `CRON_SECRET` to a long random value so the included Vercel cron can securely call the keepalive endpoint.
+8. Redeploy and verify:
 
 ```text
 https://your-backend-project.vercel.app/health
 ```
+
+The backend includes `backend/vercel.json`, which schedules a daily `GET /api/internal/db-keepalive`. That endpoint runs a lightweight `SELECT 1` query so the Supabase Free Plan stays active within its 7-day inactivity window.
 
 ### Frontend on Vercel
 
@@ -201,6 +205,7 @@ Vercel's current multi-service setup for combining a frontend and a separate Pyt
 - Keep the `invoices` bucket private. Students receive invoices by email attachment instead of a public link.
 - On Vercel, the filesystem is read-only except for `/tmp`, so invoices should be generated under `/tmp/invoices`.
 - On Vercel, prefer the Supabase transaction pooler connection string and avoid large app-side SQLAlchemy pools.
+- Vercel cron jobs only run on production deployments. If you host the backend elsewhere, point any daily scheduler at `GET /api/internal/db-keepalive` with `Authorization: Bearer $CRON_SECRET`.
 - Use Razorpay webhooks for additional reconciliation if you later need asynchronous payment status recovery.
 - Email failures are logged without reversing a verified payment.
 - Locally, invoices are generated under `backend/generated/invoices`; on Vercel they are generated under `/tmp/invoices` and then uploaded to Supabase Storage.

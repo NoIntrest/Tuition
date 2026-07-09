@@ -2,7 +2,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import desc, select
+from sqlalchemy import desc, select, text
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
@@ -13,6 +13,9 @@ from app.schemas.student import StudentCreate
 class DatabaseService:
     def __init__(self, db: Session) -> None:
         self.db = db
+
+    def ping(self) -> None:
+        self.db.execute(text("SELECT 1"))
 
     def create_student(self, data: StudentCreate) -> Student:
         student = Student(**data.model_dump(), status="pending")

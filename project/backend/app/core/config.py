@@ -71,6 +71,7 @@ class Settings(BaseSettings):
     invoice_output_dir: str = _default_invoice_output_dir()
     auto_create_tables: bool = True
     expose_api_docs: bool = False
+    cron_secret: str | None = Field(default=None, alias="CRON_SECRET")
 
     model_config = SettingsConfigDict(
         env_file=".env",
