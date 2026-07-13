@@ -15,7 +15,7 @@ export const COURSE_OPTIONS: CourseOption[] = [
     subtitle: "Python foundations",
     checkoutName: "Python Bootcamp",
     checkoutDescription: "Bootcamp registration fee",
-    price: 2999,
+    price: 1999,
     originalPrice: 3999,
   },
   {
@@ -24,7 +24,7 @@ export const COURSE_OPTIONS: CourseOption[] = [
     subtitle: "AI tools and workflows",
     checkoutName: "AI Masterclass",
     checkoutDescription: "Masterclass registration fee",
-    price: 399,
+    price: 299,
     originalPrice: 499,
   },
   {
@@ -33,7 +33,7 @@ export const COURSE_OPTIONS: CourseOption[] = [
     subtitle: "1 day course",
     checkoutName: "Linux for Beginners",
     checkoutDescription: "1-day course registration fee",
-    price: 299,
+    price: 199,
     originalPrice: 499,
   },
   {
