@@ -28,6 +28,15 @@ export const COURSE_OPTIONS: CourseOption[] = [
     originalPrice: 499,
   },
   {
+    id: "linux-for-beginners",
+    label: "Linux for Beginners",
+    subtitle: "1 day course",
+    checkoutName: "Linux for Beginners",
+    checkoutDescription: "1-day course registration fee",
+    price: 299,
+    originalPrice: 499,
+  },
+  {
     id: "trial",
     label: "Trial",
     subtitle: "One-rupee test payment",

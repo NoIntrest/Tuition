@@ -47,7 +47,7 @@ class Settings(BaseSettings):
 
     razorpay_key_id: str = Field(alias="RAZORPAY_KEY_ID")
     razorpay_key_secret: str = Field(alias="RAZORPAY_KEY_SECRET")
-    course_prices_json: str = '{"python-bootcamp":299900,"ai-masterclass":39900,"trial":100}'
+    course_prices_json: str = '{"python-bootcamp":299900,"ai-masterclass":39900,"linux-for-beginners":29900,"trial":100}'
 
     smtp_host: str = "smtp-relay.brevo.com"
     smtp_port: int = 587
