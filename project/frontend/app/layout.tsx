@@ -29,7 +29,6 @@ export default function RootLayout({
               <a className="text-label-sm font-sans text-on-surface-variant h-full flex items-center hover:text-primary-fixed hover:bg-surface-variant transition-all duration-300 px-4" href="#instructors">03. INSTRUCTORS</a>
               <a className="text-label-sm font-sans text-on-surface-variant h-full flex items-center hover:text-primary-fixed hover:bg-surface-variant transition-all duration-300 px-4" href="#apply">04. APPLY</a>
             </div>
-            <a className="wireframe-border px-4 py-2 text-label-sm font-sans hover:text-primary-fixed hover:bg-surface-variant transition-all duration-300" href="#">LOGIN</a>
           </nav>
         </header>
 
