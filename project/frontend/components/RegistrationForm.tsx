@@ -109,7 +109,7 @@ export function RegistrationForm() {
 
   if (status === "confirmed" && student) {
     return (
-      <section className="max-w-container-max mx-auto px-margin-lg py-24 border-t border-grid-line" id="apply">
+      <section className="max-w-container-max mx-auto px-margin-lg py-16 border-t border-grid-line" id="apply">
         <div className="flex flex-col gap-8 items-center text-center">
           <div className="text-label-sm font-sans text-primary-fixed tracking-widest uppercase">
             Payment Verified
@@ -154,7 +154,7 @@ export function RegistrationForm() {
   }
 
   return (
-    <section className="max-w-container-max mx-auto px-margin-lg py-24 border-t border-grid-line" id="apply">
+    <section className="max-w-container-max mx-auto px-margin-lg py-16 border-t border-grid-line" id="apply">
       <div className="flex flex-col lg:flex-row gap-16">
         <div className="flex-1">
           <div className="text-label-sm font-sans text-primary-fixed tracking-widest mb-2 uppercase">Secure registration</div>

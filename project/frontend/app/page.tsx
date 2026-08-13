@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <main className="flex-grow grid-bg">
       {/* Hero Section */}
-      <section className="max-w-container-max mx-auto px-margin-lg py-24 min-h-[819px] flex flex-col md:flex-row items-center gap-16" id="overview">
+      <section className="max-w-container-max mx-auto px-margin-lg py-16 min-h-[70vh] flex flex-col md:flex-row items-center gap-12" id="overview">
         <div className="flex-1 w-full flex justify-center">
           <div className="relative w-full max-w-md aspect-square">
             <img 
@@ -33,7 +33,7 @@ export default function Home() {
       </section>
 
       {/* Course Info (Learn by building) */}
-      <section className="max-w-container-max mx-auto px-margin-lg py-24 border-t border-grid-line" id="curriculum">
+      <section className="max-w-container-max mx-auto px-margin-lg py-16 border-t border-grid-line" id="curriculum">
         <div className="mb-12">
           <div className="text-label-sm font-sans text-primary-fixed tracking-widest mb-2 uppercase">Course info</div>
           <div className="mb-6 w-16 h-16 wireframe-border p-1 bg-background-matte">
