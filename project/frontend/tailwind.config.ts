@@ -6,6 +6,7 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
@@ -42,10 +43,16 @@ const config: Config = {
           DEFAULT: "oklch(var(--card) / <alpha-value>)",
           foreground: "oklch(var(--card-foreground) / <alpha-value>)",
         },
-        ink: "#17202a",
-        leaf: "#2f7d5a",
-        sun: "#f3b340",
-        coral: "#de6b48",
+        "surface": "#0b1326",
+        "surface-container": "#171f33",
+        "surface-container-high": "#222a3d",
+        "surface-container-highest": "#2d3449",
+        "primary-custom": "#adc6ff",
+        "primary-container": "#4d8eff",
+        "ink": "#0b1326",
+        "leaf": "#34d399",
+        "sun": "#fbbf24",
+        "coral": "#f87171",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -53,7 +60,12 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        soft: "0 20px 50px rgba(23, 32, 42, 0.12)",
+        soft: "0 20px 50px rgba(0, 0, 0, 0.5)",
+        ambient: "0 20px 40px rgba(173, 198, 255, 0.04)",
+      },
+      fontFamily: {
+        sans: ["var(--font-inter)", "sans-serif"],
+        display: ["var(--font-manrope)", "sans-serif"],
       },
     },
   },
