@@ -2,54 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: 0.98 0.01 80;
-  --foreground: 0.22 0.02 75;
-  --card: 1 0 0;
-  --card-foreground: 0.22 0.02 75;
-  --popover: 1 0 0;
-  --popover-foreground: 0.22 0.02 75;
-  --primary: 0.3 0.03 60;
-  --primary-foreground: 0.98 0.01 80;
-  --secondary: 0.93 0.015 75;
-  --secondary-foreground: 0.25 0.03 60;
-  --muted: 0.95 0.01 75;
-  --muted-foreground: 0.48 0.02 72;
-  --accent: 0.94 0.02 70;
-  --accent-foreground: 0.25 0.03 60;
-  --destructive: 0.94 0.03 25;
-  --destructive-foreground: 0.55 0.2 27;
-  --border: 0.9 0.01 75;
-  --input: 0.9 0.01 75;
-  --ring: 0.3 0.03 60;
-  --radius: 0.75rem;
-}
-
-.dark {
-  /* Using standard hex for the dark theme core colors in tailwind config, but keeping OKLCH variables for shadcn primitives if needed */
-  --background: 0.24 0.02 70;
-  --foreground: 0.98 0 0;
-  --card: 0.28 0.02 70;
-  --card-foreground: 0.98 0 0;
-  --popover: 0.28 0.02 70;
-  --popover-foreground: 0.98 0 0;
-  --primary: 0.72 0.05 75;
-  --primary-foreground: 0.22 0.02 75;
-  --secondary: 0.35 0.02 70;
-  --secondary-foreground: 0.98 0 0;
-  --muted: 0.34 0.02 70;
-  --muted-foreground: 0.8 0.01 70;
-  --accent: 0.38 0.03 70;
-  --accent-foreground: 0.98 0 0;
-  --destructive: 0.42 0.14 27;
-  --destructive-foreground: 0.985 0 0;
-  --border: 0.38 0.02 70;
-  --input: 0.38 0.02 70;
-  --ring: 0.72 0.05 75;
-}
-
 @layer base {
-  * {
-    @apply border-border;
+  body {
+    @apply bg-background-matte text-primary;
+  }
+}
+
+@layer utilities {
+  .wireframe-border {
+    border: 1px solid theme('colors.grid-line');
+  }
+  
+  .neon-border:focus, .neon-border:active, .neon-border-active {
+    border-color: theme('colors.primary-fixed');
+    box-shadow: theme('boxShadow.neon');
+  }
+  
+  .grid-bg {
+    background-image: linear-gradient(theme('colors.grid-line') 1px, transparent 1px),
+                      linear-gradient(90deg, theme('colors.grid-line') 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center;
+  }
+
+  .cta-btn {
+    border: 1px solid theme('colors.primary-fixed');
+    color: theme('colors.primary-fixed');
+    box-shadow: theme('boxShadow.neon');
+    transition: all 0.3s ease;
+  }
+  
+  .cta-btn:hover {
+    background-color: rgba(0, 255, 255, 0.1);
+  }
+
+  .active-nav {
+    border-bottom: 2px solid theme('colors.primary-container');
+    color: theme('colors.primary-fixed');
+    text-shadow: 0 0 8px theme('colors.primary-fixed');
   }
 }
