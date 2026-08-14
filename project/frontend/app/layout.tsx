@@ -39,9 +39,9 @@ export default function RootLayout({
               <span className="text-sm text-text-secondary">© 2024 TT Bootcamp Inc. All rights reserved.</span>
             </div>
             <div className="flex gap-6">
-              <a className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="#">Contact Us</a>
-              <a className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="#">Terms</a>
-              <a className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="#">Privacy</a>
+              <a className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="mailto:contact@example.com">Contact Us</a>
+              <a className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="/terms">Terms</a>
+              <a className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="/privacy">Privacy</a>
             </div>
           </div>
         </footer>
