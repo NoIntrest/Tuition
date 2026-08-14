@@ -1,3 +1,5 @@
+"use client";
+
 import { RegistrationForm } from "@/components/RegistrationForm";
 import { COURSE_OPTIONS } from "@/lib/courses";
 
@@ -116,7 +118,11 @@ export default function Home() {
                   )}
                 </div>
                 <div className="mt-auto">
-                  <a className="btn-secondary w-full block text-center" href="#apply">
+                  <a 
+                    className="btn-secondary w-full block text-center" 
+                    href="#apply"
+                    onClick={() => window.dispatchEvent(new CustomEvent('selectCourse', { detail: course.id }))}
+                  >
                     Enroll Now
                   </a>
                 </div>

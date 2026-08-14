@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, useEffect } from "react";
 import { Loader2Icon } from "lucide-react";
 import {
   CreateOrderResponse,
@@ -30,6 +30,15 @@ export function RegistrationForm() {
   const [order, setOrder] = useState<CreateOrderResponse | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleSelectCourse = (e: Event) => {
+      const customEvent = e as CustomEvent<string>;
+      setForm((prev) => ({ ...prev, course_type: customEvent.detail }));
+    };
+    window.addEventListener("selectCourse", handleSelectCourse);
+    return () => window.removeEventListener("selectCourse", handleSelectCourse);
+  }, []);
 
   const selectedCourse = COURSE_OPTIONS_BY_ID[form.course_type] ?? COURSE_OPTIONS[0];
   const originalPrice = selectedCourse.originalPrice;
