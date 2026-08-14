@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500", "600", "700"] });
@@ -21,11 +22,11 @@ export default function RootLayout({
       <body className={`${inter.variable} font-sans min-h-screen flex flex-col`} suppressHydrationWarning>
         <header className="bg-white shadow-header sticky top-0 z-50">
           <nav className="flex justify-between items-center px-6 py-4 w-full max-w-7xl mx-auto h-[64px]">
-            <div className="text-xl font-bold text-brand-blue tracking-tight">TT_PYTHON</div>
+            <Link href="/" className="text-xl font-bold text-brand-blue tracking-tight">TT_PYTHON</Link>
             <div className="hidden md:flex gap-8 items-center h-full">
-              <a className="nav-link" href="#overview">Overview</a>
-              <a className="nav-link" href="#curriculum">Curriculum</a>
-              <a className="btn-primary px-4 py-2 text-sm rounded-md" href="#apply">Apply Now</a>
+              <Link className="nav-link" href="/#overview">Overview</Link>
+              <Link className="nav-link" href="/#curriculum">Curriculum</Link>
+              <Link className="btn-primary px-4 py-2 text-sm rounded-md" href="/#apply">Apply Now</Link>
             </div>
           </nav>
         </header>
@@ -40,8 +41,8 @@ export default function RootLayout({
             </div>
             <div className="flex gap-6">
               <a className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="mailto:contact@example.com">Contact Us</a>
-              <a className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="/terms">Terms</a>
-              <a className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="/privacy">Privacy</a>
+              <Link className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="/terms">Terms</Link>
+              <Link className="text-sm text-text-secondary hover:text-brand-blue transition-colors duration-200" href="/privacy">Privacy</Link>
             </div>
           </div>
         </footer>
