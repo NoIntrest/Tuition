@@ -19,7 +19,7 @@ export default function Home() {
               </a>
             </div>
             <p className="text-sm text-text-secondary mt-2 font-medium">
-              <span className="font-bold text-text-primary">15,000+</span> already enrolled
+              <span className="font-bold text-text-primary">30,000+</span> already enrolled
             </p>
           </div>
           <div className="flex-1 w-full flex justify-center">
