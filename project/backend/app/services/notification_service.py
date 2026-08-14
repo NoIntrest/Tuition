@@ -26,13 +26,15 @@ class NotificationService:
         try:
             EmailService(self.settings).send_email(
                 to_email=email,
-                subject=f"{course_name} registration received",
+                subject=f"Action Required: Complete Your Registration for {course_name}",
                 body=(
-                    f"Hi {name},\n\n"
-                    f"Your registration for {course_name} has been received. "
-                    "Please complete payment to confirm your seat. "
-                    "After payment, your invoice will be sent to this email address.\n\n"
-                    "Thank you."
+                    f"Dear {name},\n\n"
+                    f"Thank you for registering for the {course_name}! We have successfully received your initial details.\n\n"
+                    "To secure your seat and finalize your enrollment, please complete the payment process as soon as possible. "
+                    "Once your payment is successfully processed, we will automatically send your official invoice and course access details to this email address.\n\n"
+                    "If you have any questions or need assistance, please do not hesitate to reach out.\n\n"
+                    "Best regards,\n"
+                    "The TT Bootcamp Team"
                 ),
             )
         except Exception as exc:
