@@ -1,6 +1,9 @@
 import { RegistrationForm } from "@/components/RegistrationForm";
+import { COURSE_OPTIONS } from "@/lib/courses";
 
 export default function Home() {
+  const availableCourses = COURSE_OPTIONS.filter(course => course.id !== "trial");
+
   return (
     <main className="flex-grow bg-bg-light">
       {/* Hero Section */}
@@ -85,6 +88,40 @@ export default function Home() {
                 Take your application from local development to a live production environment. Learn CI/CD, containerization, and cloud hosting.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Courses Offered */}
+      <section className="bg-bg-light py-20 border-b border-border-color" id="courses">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-12 text-center md:text-left">
+            <h2 className="text-3xl font-bold text-text-primary mb-4">Courses Offered</h2>
+            <p className="text-lg text-text-secondary max-w-3xl">
+              Choose the program that best fits your career goals. We offer flexible options for every skill level.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {availableCourses.map((course) => (
+              <div key={course.id} className="bg-white rounded-lg p-8 shadow-card border border-border-color flex flex-col hover:shadow-lg transition-shadow duration-300">
+                <div className="mb-4">
+                  <h3 className="text-2xl font-bold text-text-primary mb-2">{course.label}</h3>
+                  <p className="text-text-secondary text-sm h-10">{course.subtitle}</p>
+                </div>
+                <div className="flex items-baseline gap-2 mb-6 border-b border-border-color pb-6">
+                  <span className="text-3xl font-bold text-text-primary">₹{course.price}</span>
+                  {course.originalPrice > course.price && (
+                    <span className="text-lg text-text-secondary line-through">₹{course.originalPrice}</span>
+                  )}
+                </div>
+                <div className="mt-auto">
+                  <a className="btn-secondary w-full block text-center" href="#apply">
+                    Enroll Now
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
