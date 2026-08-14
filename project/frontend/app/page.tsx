@@ -2,109 +2,89 @@ import { RegistrationForm } from "@/components/RegistrationForm";
 
 export default function Home() {
   return (
-    <main className="flex-grow grid-bg">
+    <main className="flex-grow bg-bg-light">
       {/* Hero Section */}
-      <section className="max-w-container-max mx-auto px-margin-lg py-16 min-h-[70vh] flex flex-col md:flex-row items-center gap-12" id="overview">
-        <div className="flex-1 w-full flex justify-center">
-          <div className="relative w-full max-w-md aspect-square">
-            <img 
-              alt="High-fidelity 3D Python data structure wireframe" 
-              className="w-full h-full object-contain wireframe-border p-2 bg-background-matte shadow-neon" 
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeOLubsrErfLWTuEImJNzyTpCwT8puikli1T73snOkx2p9y5DOn9eW2GseZ3AhE-NZoBoR0GrwJi6SG4NIQA5TyXqxk6CvlkF5q2QvR8EXURNReNiXV98etlqJszspPJu4Fd8ZikEKV7yTch8itj1i_oQbajAMZjUMDYmYW4LUqIyb5n00DxeEMw1bgW3CQf9gMPZY6C7GUP3aTPS_L1zHjrZPxwGzJthUuUnE5RdzcrlilYMCTszg"
-            />
+      <section className="bg-bg-light border-b border-border-color" id="overview">
+        <div className="max-w-7xl mx-auto px-6 py-20 flex flex-col-reverse md:flex-row items-center gap-12">
+          <div className="flex-1 flex flex-col gap-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-text-primary leading-tight">
+              Launch Your Career with the Python Bootcamp
+            </h1>
+            <p className="text-lg text-text-secondary">
+              A practical cohort for beginners and working professionals who want to build real Python, API, database, and deployment skills.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-4">
+              <a className="btn-primary" href="#apply">
+                Enroll for Free
+              </a>
+            </div>
+            <p className="text-sm text-text-secondary mt-2 font-medium">
+              <span className="font-bold text-text-primary">15,000+</span> already enrolled
+            </p>
           </div>
-        </div>
-        <div className="flex-1 flex flex-col gap-8">
-          <div className="text-label-sm font-sans text-primary-fixed tracking-widest uppercase">Live online cohort</div>
-          <h1 className="text-display-hero-mobile md:text-display-hero font-display uppercase">Python Bootcamp</h1>
-          <p className="text-body-lg font-sans text-on-surface-variant">
-            A practical cohort for beginners and working professionals who want to build real Python, API, database, and deployment skills.
-          </p>
-          <div className="flex gap-4 pt-4">
-            <a className="cta-btn px-6 py-3 text-label-sm font-sans uppercase flex items-center gap-2" href="#apply">
-              INITIATE SEQUENCE
-              <span className="material-symbols-outlined text-[16px]">chevron_right</span>
-            </a>
-            <a className="wireframe-border px-6 py-3 text-label-sm font-sans text-primary hover:text-primary-fixed hover:bg-surface-variant transition-all duration-300 uppercase" href="#curriculum">
-              View curriculum
-            </a>
+          <div className="flex-1 w-full flex justify-center">
+            <div className="w-full max-w-lg aspect-[4/3] rounded-lg overflow-hidden shadow-card">
+              <img 
+                alt="Students learning Python" 
+                className="w-full h-full object-cover" 
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+              />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Course Info (Learn by building) */}
-      <section className="max-w-container-max mx-auto px-margin-lg py-16 border-t border-grid-line" id="curriculum">
-        <div className="mb-12">
-          <div className="text-label-sm font-sans text-primary-fixed tracking-widest mb-2 uppercase">Course info</div>
-          <div className="mb-6 w-16 h-16 wireframe-border p-1 bg-background-matte">
-            <img 
-              alt="Technical data node icon" 
-              className="w-full h-full object-cover" 
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqKXHgKKSm1vg37Cp0YE-o2VJumjfvInqF1Go9DlzQAk93ixzrxhM60_dBZBQsvWEBPHBbhmRFhxQ5K7hXYDfJAw9W15-jUqcASS-g-WU6KRLTCbB8jr770qvIO3fxjqSF9217kwFus-A97_6LtXJuZeeiiwlErLAb4G4lMNHn8QIjryEH-acJSfJGfUfGIrH28rR_xOltHWHoApH1-Be9p54i6tat3Ql2QJXjQdG-3i-Bc5-2ua1m"
-            />
-          </div>
-          <h2 className="text-headline-lg font-display uppercase mb-4">Learn by building</h2>
-          <p className="text-body-md font-sans text-on-surface-variant max-w-2xl">
-            The program focuses on production habits: clean code, validation, database modeling, payments, notifications, and deployment.
-          </p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-grid-line border border-grid-line">
-          {/* Module 1 */}
-          <div className="bg-background-matte p-8 flex flex-col gap-4 group hover:bg-surface transition-colors duration-300">
-            <div className="flex justify-between items-center text-label-sm font-sans text-text-muted border-b border-grid-line pb-2">
-              <span>MODULE_01</span>
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span> ONLINE
-              </span>
-            </div>
-            <h3 className="text-headline-md font-display uppercase mt-4">Python foundations</h3>
-            <p className="text-body-md font-sans text-on-surface-variant mb-4 flex-grow">
-              &gt; Hands-on lessons with review-ready assignments and project checkpoints.
+      <section className="bg-bg-gray py-20" id="curriculum">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-12 text-center md:text-left">
+            <h2 className="text-3xl font-bold text-text-primary mb-4">What you will learn</h2>
+            <p className="text-lg text-text-secondary max-w-3xl">
+              The program focuses on production habits: clean code, validation, database modeling, payments, notifications, and deployment.
             </p>
-            <span className="material-symbols-outlined text-primary-fixed opacity-0 group-hover:opacity-100 transition-opacity">terminal</span>
           </div>
-          {/* Module 2 */}
-          <div className="bg-background-matte p-8 flex flex-col gap-4 group hover:bg-surface transition-colors duration-300">
-            <div className="flex justify-between items-center text-label-sm font-sans text-text-muted border-b border-grid-line pb-2">
-              <span>MODULE_02</span>
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span> ONLINE
-              </span>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Module 1 */}
+            <div className="bg-white rounded-lg p-8 shadow-card border border-border-color flex flex-col">
+              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue mb-4">
+                <span className="material-symbols-outlined">terminal</span>
+              </div>
+              <h3 className="text-xl font-bold text-text-primary mb-3">Python Foundations</h3>
+              <p className="text-text-secondary flex-grow">
+                Master the basics of Python programming, including data structures, functions, and object-oriented concepts. Hands-on lessons with review-ready assignments.
+              </p>
             </div>
-            <h3 className="text-headline-md font-display uppercase mt-4">APIs with FastAPI</h3>
-            <p className="text-body-md font-sans text-on-surface-variant mb-4 flex-grow">
-              &gt; Hands-on lessons with review-ready assignments and project checkpoints.
-            </p>
-            <span className="material-symbols-outlined text-primary-fixed opacity-0 group-hover:opacity-100 transition-opacity">api</span>
-          </div>
-          {/* Module 3 */}
-          <div className="bg-background-matte p-8 flex flex-col gap-4 group hover:bg-surface transition-colors duration-300">
-            <div className="flex justify-between items-center text-label-sm font-sans text-text-muted border-b border-grid-line pb-2">
-              <span>MODULE_03</span>
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span> ONLINE
-              </span>
+            {/* Module 2 */}
+            <div className="bg-white rounded-lg p-8 shadow-card border border-border-color flex flex-col">
+              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue mb-4">
+                <span className="material-symbols-outlined">api</span>
+              </div>
+              <h3 className="text-xl font-bold text-text-primary mb-3">APIs with FastAPI</h3>
+              <p className="text-text-secondary flex-grow">
+                Build robust, high-performance APIs using FastAPI. Learn validation, routing, and how to serve data securely.
+              </p>
             </div>
-            <h3 className="text-headline-md font-display uppercase mt-4">Databases and SQL</h3>
-            <p className="text-body-md font-sans text-on-surface-variant mb-4 flex-grow">
-              &gt; Hands-on lessons with review-ready assignments and project checkpoints.
-            </p>
-            <span className="material-symbols-outlined text-primary-fixed opacity-0 group-hover:opacity-100 transition-opacity">database</span>
-          </div>
-          {/* Module 4 */}
-          <div className="bg-background-matte p-8 flex flex-col gap-4 group hover:bg-surface transition-colors duration-300">
-            <div className="flex justify-between items-center text-label-sm font-sans text-text-muted border-b border-grid-line pb-2">
-              <span>MODULE_04</span>
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span> ONLINE
-              </span>
+            {/* Module 3 */}
+            <div className="bg-white rounded-lg p-8 shadow-card border border-border-color flex flex-col">
+              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue mb-4">
+                <span className="material-symbols-outlined">database</span>
+              </div>
+              <h3 className="text-xl font-bold text-text-primary mb-3">Databases and SQL</h3>
+              <p className="text-text-secondary flex-grow">
+                Design scalable database models. Learn SQL fundamentals and integrate databases with your Python applications using ORMs.
+              </p>
             </div>
-            <h3 className="text-headline-md font-display uppercase mt-4">Deployment workflow</h3>
-            <p className="text-body-md font-sans text-on-surface-variant mb-4 flex-grow">
-              &gt; Hands-on lessons with review-ready assignments and project checkpoints.
-            </p>
-            <span className="material-symbols-outlined text-primary-fixed opacity-0 group-hover:opacity-100 transition-opacity">cloud_upload</span>
+            {/* Module 4 */}
+            <div className="bg-white rounded-lg p-8 shadow-card border border-border-color flex flex-col">
+              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue mb-4">
+                <span className="material-symbols-outlined">cloud_upload</span>
+              </div>
+              <h3 className="text-xl font-bold text-text-primary mb-3">Deployment Workflow</h3>
+              <p className="text-text-secondary flex-grow">
+                Take your application from local development to a live production environment. Learn CI/CD, containerization, and cloud hosting.
+              </p>
+            </div>
           </div>
         </div>
       </section>

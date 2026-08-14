@@ -4,41 +4,36 @@
 
 @layer base {
   body {
-    @apply bg-background-matte text-primary;
+    @apply bg-bg-light text-text-primary antialiased;
   }
 }
 
 @layer utilities {
-  .wireframe-border {
-    border: 1px solid theme('colors.grid-line');
+  .btn-primary {
+    @apply bg-brand-blue text-white px-6 py-3 rounded font-semibold transition-colors duration-200;
   }
   
-  .neon-border:focus, .neon-border:active, .neon-border-active {
-    border-color: theme('colors.primary-fixed');
-    box-shadow: theme('boxShadow.neon');
+  .btn-primary:hover {
+    @apply bg-brand-blue-hover;
   }
   
-  .grid-bg {
-    background-image: linear-gradient(theme('colors.grid-line') 1px, transparent 1px),
-                      linear-gradient(90deg, theme('colors.grid-line') 1px, transparent 1px);
-    background-size: 64px 64px;
-    background-position: center;
+  .btn-secondary {
+    @apply bg-white text-brand-blue border border-brand-blue px-6 py-3 rounded font-semibold transition-colors duration-200;
+  }
+  
+  .btn-secondary:hover {
+    @apply bg-blue-50;
   }
 
-  .cta-btn {
-    border: 1px solid theme('colors.primary-fixed');
-    color: theme('colors.primary-fixed');
-    box-shadow: theme('boxShadow.neon');
-    transition: all 0.3s ease;
+  .input-field {
+    @apply w-full border border-border-color rounded px-4 py-2 text-text-primary bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all;
   }
   
-  .cta-btn:hover {
-    background-color: rgba(0, 255, 255, 0.1);
+  .input-label {
+    @apply block text-sm font-semibold text-text-primary mb-1;
   }
 
-  .active-nav {
-    border-bottom: 2px solid theme('colors.primary-container');
-    color: theme('colors.primary-fixed');
-    text-shadow: 0 0 8px theme('colors.primary-fixed');
+  .nav-link {
+    @apply text-text-secondary hover:text-brand-blue font-medium transition-colors duration-200;
   }
 }
