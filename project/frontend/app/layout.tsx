@@ -25,7 +25,6 @@ export default function RootLayout({
             <div className="hidden md:flex gap-8 items-center h-full">
               <a className="nav-link" href="#overview">Overview</a>
               <a className="nav-link" href="#curriculum">Curriculum</a>
-              <a className="nav-link" href="#instructors">Instructors</a>
               <a className="btn-primary px-4 py-2 text-sm rounded-md" href="#apply">Apply Now</a>
             </div>
           </nav>
