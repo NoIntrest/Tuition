@@ -1,3 +1,4 @@
+import hmac
 import logging
 from datetime import UTC, datetime
 
@@ -22,7 +23,8 @@ def verify_cron_request(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Cron keepalive is not configured",
         )
-    if authorization != f"Bearer {settings.cron_secret}":
+    expected = f"Bearer {settings.cron_secret}"
+    if not authorization or not hmac.compare_digest(authorization, expected):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Unauthorized",

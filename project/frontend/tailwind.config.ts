@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
+import tailwindcssContainerQueries from "@tailwindcss/container-queries";
+import tailwindcssForms from "@tailwindcss/forms";
 
 const config: Config = {
   content: [
@@ -37,7 +39,7 @@ const config: Config = {
       }
     },
   },
-  plugins: [tailwindcssAnimate, require("@tailwindcss/forms"), require("@tailwindcss/container-queries")],
+  plugins: [tailwindcssAnimate, tailwindcssForms, tailwindcssContainerQueries],
 };
 
 export default config;
